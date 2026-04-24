@@ -11,13 +11,9 @@
 
 ## 📖 在线浏览
 
-启用 GitHub Pages 后,可以直接访问:
-
 ```
-https://<你的用户名>.github.io/<仓库名>/
+[https://aria-iu.github.io/AI-Maths/](https://aria-iu.github.io/AI-Maths/)
 ```
-
-本地查看也可以:直接双击 `index.html` 用浏览器打开即可。
 
 ---
 
@@ -134,43 +130,6 @@ https://<你的用户名>.github.io/<仓库名>/
 - **流形学习 · Riemannian 优化**(LoRA · 低秩)
 
 ---
-
-## 🛠️ 本地运行
-
-```bash
-# 1. clone 仓库
-git clone https://github.com/<用户名>/<仓库名>.git
-cd <仓库名>
-
-# 2. 打开主页
-# macOS
-open index.html
-# Linux
-xdg-open index.html
-# Windows
-start index.html
-```
-
-不需要任何构建工具或依赖 —— 纯 HTML/CSS/JS。
-
----
-
-## 🚀 启用 GitHub Pages
-
-让仓库变成公开可访问的网站,3 步搞定:
-
-1. 推送代码到 GitHub:
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
-
-2. 进入仓库 → **Settings** → **Pages**
-
-3. **Source** 选 `Deploy from a branch`, **Branch** 选 `main`, **Folder** 选 `/ (root)` → **Save**
-
-等几分钟,访问 `https://<用户名>.github.io/<仓库名>/` 即可。
 
 ---
 
