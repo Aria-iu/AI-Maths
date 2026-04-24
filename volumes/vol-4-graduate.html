@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高阶数学 → AI 研究 · 进阶书单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #ebe3d4;
+    --ink-2: #c9bfa9;
+    --paper: #17140f;
+    --paper-2: #1f1b15;
+    --paper-3: #2a241b;
+
+    --rust: #d4603a;
+    --teal: #5ba8a2;
+    --ochre: #e0a939;
+    --plum: #b884b6;
+
+    --muted: #7a7060;
+    --muted-2: #5a5144;
+    --rule: #3a3326;
+    --rule-soft: rgba(235,227,212,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* film grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1, 0 0 0 0 1, 0 0 0 0 1, 0 0 0 0.1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,96,58,0.04), transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(91,168,162,0.04), transparent 50%);
+  }
+
+  .wrap { position: relative; z-index: 2; }
+
+  /* ============ MASTHEAD ============ */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  header.masthead .warning {
+    color: var(--rust);
+    letter-spacing: 0.3em;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 110px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero .kicker::before {
+    content: "";
+    width: 50px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 9vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 36px;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .hero h1 .thin {
+    font-weight: 300;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .hero .lede {
+    max-width: 760px;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .hero .lede strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .hero .lede em { font-style: italic; color: var(--rust); }
+
+  .hero .warning-box {
+    margin-top: 40px;
+    padding: 20px 28px;
+    border-left: 3px solid var(--rust);
+    background: rgba(212,96,58,0.06);
+    max-width: 760px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .hero .warning-box strong { color: var(--rust); font-weight: 600; }
+
+  .hero .prereq {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .hero .prereq .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .hero .prereq h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .hero .prereq .items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .hero .prereq .item {
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .hero .prereq .item .n {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--muted);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero .prereq .item h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .hero .prereq .item p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ============ NAV ============ */
+  .track-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 40px;
+    display: flex;
+    gap: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .track-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .track-nav a:hover { color: var(--ink); }
+  .track-nav .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .track-nav .n-lin .dot { background: var(--rust); }
+  .track-nav .n-cal .dot { background: var(--teal); }
+  .track-nav .n-pro .dot { background: var(--ochre); }
+  .track-nav .n-mix .dot { background: var(--plum); }
+
+  /* ============ TRACK HEADER ============ */
+  .track-header {
+    padding: 120px 40px 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .track-header .bignum {
+    position: absolute;
+    top: 40px; right: 40px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 30vw;
+    line-height: 1;
+    opacity: 0.055;
+    pointer-events: none;
+    user-select: none;
+    color: var(--ink);
+  }
+  .track-header .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .track-header .tag::before {
+    content: ""; width: 40px; height: 1px;
+  }
+  .track-header.h-lin .tag { color: var(--rust); }
+  .track-header.h-lin .tag::before { background: var(--rust); }
+  .track-header.h-cal .tag { color: var(--teal); }
+  .track-header.h-cal .tag::before { background: var(--teal); }
+  .track-header.h-pro .tag { color: var(--ochre); }
+  .track-header.h-pro .tag::before { background: var(--ochre); }
+  .track-header.h-mix .tag { color: var(--plum); }
+  .track-header.h-mix .tag::before { background: var(--plum); }
+
+  .track-header h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(54px, 8vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 36px;
+    max-width: 1100px;
+  }
+  .track-header h2 em { font-style: italic; }
+  .track-header.h-lin h2 em { color: var(--rust); }
+  .track-header.h-cal h2 em { color: var(--teal); }
+  .track-header.h-pro h2 em { color: var(--ochre); }
+  .track-header.h-mix h2 em { color: var(--plum); }
+
+  .track-header .intro {
+    max-width: 760px;
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 300;
+    color: var(--ink-2);
+  }
+  .track-header .intro strong { color: var(--ink); font-weight: 500; }
+  .track-header .intro em { font-style: italic; }
+
+  /* direction chips */
+  .track-header .directions {
+    margin-top: 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .track-header .directions .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+  .track-header.h-lin .directions .chip { border-color: var(--rust); color: var(--rust); }
+  .track-header.h-cal .directions .chip { border-color: var(--teal); color: var(--teal); }
+  .track-header.h-pro .directions .chip { border-color: var(--ochre); color: var(--ochre); }
+  .track-header.h-mix .directions .chip { border-color: var(--plum); color: var(--plum); }
+
+  /* ============ TIER BAND ============ */
+  .tier-band {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .tier-band .tier-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .tier-band .tier-head { grid-template-columns: 1fr; gap: 20px; } }
+
+  .tier-band .tier-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tier-band .tier-label .roman {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .band-lin .tier-label { color: var(--rust); }
+  .band-cal .tier-label { color: var(--teal); }
+  .band-pro .tier-label { color: var(--ochre); }
+  .band-mix .tier-label { color: var(--plum); }
+
+  .tier-band h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .tier-band h3 em { font-style: italic; }
+
+  .tier-band .tier-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .tier-band .tier-desc strong { color: var(--ink); font-weight: 600; }
+  .tier-band .tier-desc em { font-style: italic; }
+
+  .tier-band .tier-desc .prereq-line {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule-soft);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .band-lin .prereq-line strong { color: var(--rust); }
+  .band-cal .prereq-line strong { color: var(--teal); }
+  .band-pro .prereq-line strong { color: var(--ochre); }
+  .band-mix .prereq-line strong { color: var(--plum); }
+
+  /* ============ BOOK GRID ============ */
+  .books {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+
+  .book {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 26px 28px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: color;
+    flex-direction: column;
+  }
+  .book:hover {
+    background: var(--paper-3);
+    border-color: var(--ink-2);
+    transform: translate(-3px, -3px);
+  }
+  .band-lin .book:hover { box-shadow: 6px 6px 0 var(--rust); border-color: var(--rust); }
+  .band-cal .book:hover { box-shadow: 6px 6px 0 var(--teal); border-color: var(--teal); }
+  .band-pro .book:hover { box-shadow: 6px 6px 0 var(--ochre); border-color: var(--ochre); }
+  .band-mix .book:hover { box-shadow: 6px 6px 0 var(--plum); border-color: var(--plum); }
+
+  .book.span-3 { grid-column: span 3; }
+  .book.span-4 { grid-column: span 4; }
+  .book.span-5 { grid-column: span 5; }
+  .book.span-6 { grid-column: span 6; }
+  .book.span-7 { grid-column: span 7; }
+  .book.span-8 { grid-column: span 8; }
+  .book.span-12 { grid-column: span 12; }
+
+  .book-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.08;
+    position: absolute;
+    top: 16px; right: 22px;
+    pointer-events: none;
+  }
+
+  .book-tags {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .book-tags .primary { font-weight: 600; }
+  .book-tags .secondary { color: var(--muted); }
+  .band-lin .book-tags .primary { color: var(--rust); }
+  .band-cal .book-tags .primary { color: var(--teal); }
+  .band-pro .book-tags .primary { color: var(--ochre); }
+  .band-mix .book-tags .primary { color: var(--plum); }
+
+  .book-title {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .book.span-6 .book-title,
+  .book.span-7 .book-title,
+  .book.span-8 .book-title,
+  .book.span-12 .book-title { font-size: 32px; }
+
+  .book-title em { font-style: italic; }
+
+  .book-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .book-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .book-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+    flex: 1;
+  }
+  .book-desc em { font-style: italic; }
+  .book-desc strong { color: var(--ink); font-weight: 500; }
+
+  .book-why {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    line-height: 1.5;
+  }
+  .band-lin .book-why::before { content: "→ "; color: var(--rust); font-style: normal; }
+  .band-cal .book-why::before { content: "→ "; color: var(--teal); font-style: normal; }
+  .band-pro .book-why::before { content: "→ "; color: var(--ochre); font-style: normal; }
+  .band-mix .book-why::before { content: "→ "; color: var(--plum); font-style: normal; }
+
+  .book-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .book-footer .arr { font-size: 16px; }
+  .band-lin .book:hover .book-footer .arr { color: var(--rust); }
+  .band-cal .book:hover .book-footer .arr { color: var(--teal); }
+  .band-pro .book:hover .book-footer .arr { color: var(--ochre); }
+  .band-mix .book:hover .book-footer .arr { color: var(--plum); }
+
+  /* ============ PULL ============ */
+  .pull {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 110px 40px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .pull::before {
+    content: "❝";
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    opacity: 0.15;
+    position: absolute;
+    top: 30px; left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+  }
+  .pull.q-lin::before { color: var(--rust); }
+  .pull.q-cal::before { color: var(--teal); }
+  .pull.q-pro::before { color: var(--ochre); }
+  .pull p {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+    color: var(--ink);
+  }
+  .pull p em { font-weight: 500; }
+  .pull.q-lin p em { color: var(--rust); }
+  .pull.q-cal p em { color: var(--teal); }
+  .pull.q-pro p em { color: var(--ochre); }
+  .pull .attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ CLOSING ============ */
+  .closing {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .closing .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .closing h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 5vw, 64px);
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .closing h2 em { font-style: italic; }
+
+  .closing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .closing-card {
+    padding: 30px 28px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .closing-card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .closing-card h4 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .closing-card h4 em { font-style: italic; }
+  .closing-card ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .closing-card ul li {
+    padding: 6px 0;
+    border-top: 1px dashed var(--rule);
+  }
+  .closing-card ul li:first-child { border-top: none; }
+  .closing-card ul li em { font-style: italic; color: var(--muted); font-size: 12px; display: block; }
+
+  .closing-card.c1 { border-top: 3px solid var(--rust); }
+  .closing-card.c2 { border-top: 3px solid var(--teal); }
+  .closing-card.c3 { border-top: 3px solid var(--ochre); }
+
+  /* ============ FOOTER ============ */
+  footer.final {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 60px;
+  }
+  footer.final .last-word {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  footer.final .last-word em { color: var(--rust); }
+
+  footer.final .notes {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  footer.final .notes h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  footer.final .notes p { margin-bottom: 14px; }
+  footer.final .notes strong { color: var(--ink-2); }
+
+  footer.end {
+    text-align: center;
+    padding: 26px 40px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { padding: 60px 24px 50px; }
+    .hero .prereq .items { grid-template-columns: 1fr 1fr; }
+    .track-header { padding: 70px 24px 50px; }
+    .track-header .bignum { font-size: 50vw; top: 10px; }
+    .tier-band { padding: 50px 24px; }
+    .books { grid-template-columns: 1fr; }
+    .book.span-3, .book.span-4, .book.span-5,
+    .book.span-6, .book.span-7, .book.span-8,
+    .book.span-12 { grid-column: span 1; }
+    .closing { padding: 50px 24px; }
+    .closing-grid { grid-template-columns: 1fr; }
+    footer.final { grid-template-columns: 1fr; padding: 50px 24px 30px; gap: 30px; }
+    .track-nav { padding: 12px 24px; gap: 20px; }
+    header.masthead { padding: 14px 24px; font-size: 9px; gap: 10px; }
+    .pull { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div>Vol. IV · The Graduate Edition</div>
+  <div>数学 → AI 研究</div>
+  <div class="warning">Advanced · 进阶 only</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kicker">A Graduate Bibliography · 研究者的书架</div>
+  <h1>
+    <span class="thin">不是入门。</span><br>
+    是 AI 论文背后<br>
+    <em>真正</em>在读的书。
+  </h1>
+  <p class="lede">
+    这份书单面向已经掌握本科线代、微积分、概率论的学习者。
+    收录的每一本都是<strong>研究生级别或以上</strong>——
+    Bhatia 的矩阵分析、Vershynin 的高维概率、Boyd 的凸优化、Villani 的最优传输、
+    Wainwright 的高维统计。读懂这些书,你就站在了 AI 理论的研究前线。
+  </p>
+
+  <div class="warning-box">
+    <strong>⚠ 阅读门槛提示</strong>——这一卷默认你已经读过:Strang 的线代 / Spivak 或 Apostol 的微积分 / Blitzstein 的概率论。
+    如果还没达到这个基础,强烈建议先看前面的入门书单,不要跳级,否则会被难度劝退。
+  </div>
+
+  <div class="prereq">
+    <div class="label">§ 进入本卷所需的最低基础</div>
+    <h3>Expected <em>baseline</em></h3>
+    <div class="items">
+      <div class="item">
+        <div class="n">i.</div>
+        <h4>本科线代</h4>
+        <p>SVD、特征值、向量空间、内积空间能自由使用。</p>
+      </div>
+      <div class="item">
+        <div class="n">ii.</div>
+        <h4>实分析基础</h4>
+        <p>ε-δ、Lebesgue 测度、一致收敛能看懂证明。</p>
+      </div>
+      <div class="item">
+        <div class="n">iii.</div>
+        <h4>本科概率</h4>
+        <p>联合分布、条件期望、大数定律、CLT。</p>
+      </div>
+      <div class="item">
+        <div class="n">iv.</div>
+        <h4>数学成熟度</h4>
+        <p>能读并写出严格证明,习惯抽象定义。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="track-nav">
+  <a class="n-lin" href="#track-lin"><span class="dot"></span>高阶线代 · 矩阵论</a>
+  <a class="n-cal" href="#track-cal"><span class="dot"></span>分析 · 凸优化</a>
+  <a class="n-pro" href="#track-pro"><span class="dot"></span>测度论 · 高维概率</a>
+  <a class="n-mix" href="#track-mix"><span class="dot"></span>AI 理论前线</a>
+</nav>
+
+<!-- ============================================ -->
+<!-- TRACK I: 高阶线性代数 -->
+<!-- ============================================ -->
+<section class="track-header h-lin" id="track-lin">
+  <div class="bignum">I</div>
+  <div class="tag">Track I · Advanced Linear Algebra & Matrix Analysis</div>
+  <h2>第一卷 · <em>高阶线代</em><br>与矩阵论</h2>
+  <div class="intro">
+    <strong>本科线代讲的是"有限维向量空间"。</strong>研究生线代则进入模、范畴、张量积;矩阵论则把矩阵当成算子,研究它们的不等式、扰动、谱结构。
+    随机矩阵理论和数值线代则是 AI 训练算法(比如随机 SVD、Lanczos)真正依赖的工具。
+  </div>
+  <div class="directions">
+    <div class="chip">Jordan 标准型</div>
+    <div class="chip">张量代数</div>
+    <div class="chip">矩阵不等式</div>
+    <div class="chip">随机矩阵</div>
+    <div class="chip">谱理论</div>
+    <div class="chip">算子范数</div>
+  </div>
+</section>
+
+<!-- Tier 1 · 研究生线代 -->
+<section class="tier-band band-lin">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 1 · Graduate Linear Algebra</div>
+      <h3>研究生<em>线性代数</em></h3>
+    </div>
+    <div class="tier-desc">
+      从向量空间走向<strong>模、张量、范畴</strong>。这一层的书面向数学系研究生,但对 AI 理论(特别是几何深度学习)是必需的。
+      <div class="prereq-line"><strong>先修</strong>:Axler 或 Friedberg 级别的线代;习惯抽象证明。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-0-387-72831-5" target="_blank" rel="noopener">
+      <div class="book-num">01</div>
+      <div class="book-tags"><span class="primary">★ 研究生教材</span><span class="secondary">Springer GTM 135</span></div>
+      <div class="book-title">Advanced <em>Linear Algebra</em></div>
+      <div class="book-meta">Steven Roman · 第 3 版</div>
+      <div class="book-year">2008 · Springer · 522 pages</div>
+      <div class="book-desc">研究生线代最常用的一本。覆盖向量空间、模、内积空间、张量积、Hilbert 空间、仿射几何,以及第 2 版加入的 QR、SVD、伪逆。写得严格但不过度抽象。</div>
+      <div class="book-why">读完它你会从"会算矩阵"变成"会把矩阵看作抽象算子"。</div>
+      <div class="book-footer"><span>springer.com · GTM 135</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.amazon.com/Linear-Algebra-2nd-Kenneth-Hoffman/dp/0135367972" target="_blank" rel="noopener">
+      <div class="book-num">02</div>
+      <div class="book-tags"><span class="primary">经典</span><span class="secondary">历久弥新</span></div>
+      <div class="book-title"><em>Linear Algebra</em></div>
+      <div class="book-meta">Kenneth Hoffman · Ray Kunze · 第 2 版</div>
+      <div class="book-year">1971 · Prentice Hall · 407 pages</div>
+      <div class="book-desc">半个世纪以来的研究生经典。严格处理 Jordan 标准型、双线性型、谱定理,比任何现代教材都深入。很多老派数学家把它当做"真正的线代圣经"。</div>
+      <div class="book-why">Axler 避开的行列式和 Jordan 型,在这里才讲透。</div>
+      <div class="book-footer"><span>prentice hall</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://link.springer.com/book/10.1007/978-1-4612-6387-6" target="_blank" rel="noopener">
+      <div class="book-num">03</div>
+      <div class="book-tags"><span class="primary">Halmos · 经典</span><span class="secondary">Springer</span></div>
+      <div class="book-title">Finite-Dimensional<br><em>Vector Spaces</em></div>
+      <div class="book-meta">Paul R. Halmos</div>
+      <div class="book-year">1958 · Springer UTM · 200 pages</div>
+      <div class="book-desc">二十世纪的大师之作。薄薄两百页,用泛函分析的语言讲有限维代数 —— 这是算子理论和量子力学的入门桥梁。</div>
+      <div class="book-why">Halmos 的风格会塑造你一生的"数学品味"。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://link.springer.com/book/10.1007/978-1-4757-1711-7" target="_blank" rel="noopener">
+      <div class="book-num">04</div>
+      <div class="book-tags"><span class="primary">Serge Lang</span><span class="secondary">GTM 142</span></div>
+      <div class="book-title"><em>Algebra</em> (Linear Part)</div>
+      <div class="book-meta">Serge Lang · 第 3 版修订版</div>
+      <div class="book-year">2002 · Springer · 914 pages</div>
+      <div class="book-desc">Lang 的整本《Algebra》。其中线代相关章节(模、张量、二次型、特征理论)从现代代数视角重写,是通向表示论、代数几何的通道。</div>
+      <div class="book-why">想懂张量为什么在深度学习里是"自然的对象",从这里开始。</div>
+      <div class="book-footer"><span>springer · GTM 142</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://link.springer.com/book/10.1007/978-1-4757-4187-7" target="_blank" rel="noopener">
+      <div class="book-num">05</div>
+      <div class="book-tags"><span class="primary">应用线代</span><span class="secondary">工程师视角</span></div>
+      <div class="book-title"><em>Linear Algebra</em><br>Well Solved</div>
+      <div class="book-meta">Peter D. Lax</div>
+      <div class="book-year">2007 · Wiley · 第 2 版</div>
+      <div class="book-desc">Abel 奖得主 Lax 写的线代。数学密度极高,但始终与应用(特别是 PDE 和数值计算)保持联系。特别值得看的是谱理论、酉算子、凸性那几章。</div>
+      <div class="book-why">大师视角。读 Lax 是欣赏数学本身。</div>
+      <div class="book-footer"><span>wiley</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 2 · 矩阵分析 -->
+<section class="tier-band band-lin">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 2 · Matrix Analysis</div>
+      <h3>矩阵<em>分析</em></h3>
+    </div>
+    <div class="tier-desc">
+      把矩阵视作<strong>算子</strong>来研究,不再只是一堆数字。矩阵不等式、扰动理论、酉不变范数 —— 这些是证明算法收敛性、泛化界的必备工具。
+      <div class="prereq-line"><strong>先修</strong>:Tier 1 一本,外加一些泛函分析直觉。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4612-0653-8" target="_blank" rel="noopener">
+      <div class="book-num">06</div>
+      <div class="book-tags"><span class="primary">★ 矩阵不等式圣经</span><span class="secondary">Bhatia · GTM 169</span></div>
+      <div class="book-title">Matrix <em>Analysis</em></div>
+      <div class="book-meta">Rajendra Bhatia</div>
+      <div class="book-year">1997 · Springer GTM 169 · 347 pages</div>
+      <div class="book-desc">把矩阵分析提升到一门独立学科的里程碑之作。覆盖 majorization 理论、特征值变分原理、算子单调函数、矩阵函数扰动、矩阵不等式。这些工具在 ML 理论(尤其是非凸优化收敛证明)里反复出现。</div>
+      <div class="book-why">AI 论文里看到 Weyl/Lidskii 不等式不知道怎么推?这本书就是答案。</div>
+      <div class="book-footer"><span>springer · GTM 169</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/highereducation/books/matrix-analysis/9CF2CB491C9E97948B15FAD835EF9A8B" target="_blank" rel="noopener">
+      <div class="book-num">07</div>
+      <div class="book-tags"><span class="primary">权威参考</span><span class="secondary">Horn & Johnson</span></div>
+      <div class="book-title">Matrix <em>Analysis</em></div>
+      <div class="book-meta">Roger A. Horn · Charles R. Johnson · 第 2 版</div>
+      <div class="book-year">2013 · Cambridge · 662 pages</div>
+      <div class="book-desc">矩阵论的百科全书。每一位数学背景的 ML 研究者都有这本书。谱定理、CS 分解、Schur 补、场理论 —— 遇到具体技术问题就翻,基本都能找到答案。</div>
+      <div class="book-why">不是一本要读完的书,是一本放在手边用十年的书。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/highereducation/books/topics-in-matrix-analysis/B988495A235F1C5C11EE9CF49D90E1F8" target="_blank" rel="noopener">
+      <div class="book-num">08</div>
+      <div class="book-tags"><span class="primary">续集</span><span class="secondary">Horn & Johnson II</span></div>
+      <div class="book-title">Topics in <em>Matrix Analysis</em></div>
+      <div class="book-meta">Roger A. Horn · Charles R. Johnson</div>
+      <div class="book-year">1994 / 重印 · Cambridge · 607 pages</div>
+      <div class="book-desc">Horn & Johnson 的第二卷。讲数值域、Kronecker 积、Hadamard 积、矩阵方程、正定矩阵的深入理论。对张量网络和 deep learning 里的矩阵技巧极有帮助。</div>
+      <div class="book-why">第 1 卷搞不定的技术,第 2 卷基本能找到工具。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/positive-definite-matrices/7AF7050F7929A6B67B5EE11CCE23A7C8" target="_blank" rel="noopener">
+      <div class="book-num">09</div>
+      <div class="book-tags"><span class="primary">正定矩阵专题</span><span class="secondary">Bhatia II</span></div>
+      <div class="book-title"><em>Positive Definite</em> Matrices</div>
+      <div class="book-meta">Rajendra Bhatia</div>
+      <div class="book-year">2006 · Princeton · 254 pages</div>
+      <div class="book-desc">Bhatia 的姊妹篇。专门讲正定矩阵 —— 这在协方差估计、Gaussian 过程、核方法、Fisher 信息矩阵里是核心对象。几何角度极深入。</div>
+      <div class="book-why">对协方差矩阵几何结构的深刻理解,都在这本书里。</div>
+      <div class="book-footer"><span>princeton</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 3 · 数值线代 · 随机矩阵 -->
+<section class="tier-band band-lin">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 3 · Numerical & Random Matrices</div>
+      <h3>数值线代 <em>&</em> 随机矩阵</h3>
+    </div>
+    <div class="tier-desc">
+      大模型训练时代的必修。<strong>随机矩阵理论</strong>是理解神经网络宽度、特征值分布、谱初始化的关键工具;数值线代告诉你稀疏求解、Krylov 方法、随机 SVD 怎么稳定地跑。
+      <div class="prereq-line"><strong>先修</strong>:Tier 2 中至少一本 + 实分析。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://www.ams.org/publications/authors/books/postpub/gsm-132" target="_blank" rel="noopener">
+      <div class="book-num">10</div>
+      <div class="book-tags"><span class="primary">★ 随机矩阵 · Fields 奖得主</span><span class="secondary">Terence Tao</span></div>
+      <div class="book-title">Topics in <em>Random Matrix Theory</em></div>
+      <div class="book-meta">Terence Tao · AMS Graduate Studies 132</div>
+      <div class="book-year">2012 · AMS · 282 pages</div>
+      <div class="book-desc">Tao 的随机矩阵入门。覆盖 Wigner 半圆律、Marchenko-Pastur、自由概率、最大特征值的 Tracy-Widom 分布。现代神经网络训练动力学的理论分析(NTK、lazy training、mean field)几乎都建立在这里。</div>
+      <div class="book-why">要读懂 2020 年以来的 DL 理论论文,这本书是起点。</div>
+      <div class="book-footer"><span>ams.org · GSM 132</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://epubs.siam.org/doi/book/10.1137/1.9780898719574" target="_blank" rel="noopener">
+      <div class="book-num">11</div>
+      <div class="book-tags"><span class="primary">数值线代经典</span><span class="secondary">Trefethen · Bau</span></div>
+      <div class="book-title">Numerical <em>Linear Algebra</em></div>
+      <div class="book-meta">Lloyd N. Trefethen · David Bau III</div>
+      <div class="book-year">1997 · SIAM · 361 pages</div>
+      <div class="book-desc">数值线代领域公认最好的一本。QR、SVD、Krylov 方法、特征值迭代 —— 讲得比任何教材都优雅。大模型训练里的矩阵求解背后,基本是这本书里的算法。</div>
+      <div class="book-why">读 Trefethen 你会爱上数值计算的美感。</div>
+      <div class="book-footer"><span>siam</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/highereducation/books/topics-in-random-matrix-theory/D8E22E00A61CA98E15C6B77E35C61E2F" target="_blank" rel="noopener">
+      <div class="book-num">12</div>
+      <div class="book-tags"><span class="primary">RMT 权威</span><span class="secondary">Anderson-Guionnet-Zeitouni</span></div>
+      <div class="book-title">An Introduction to<br><em>Random Matrices</em></div>
+      <div class="book-meta">Greg W. Anderson · Alice Guionnet · Ofer Zeitouni</div>
+      <div class="book-year">2010 · Cambridge · 507 pages</div>
+      <div class="book-desc">RMT 的经典权威教材。比 Tao 的书更系统完整,覆盖 β 系综、自由概率、重尾分布。做随机矩阵研究必读。</div>
+      <div class="book-why">Tao 的书是入门,AGZ 是进入研究的标准。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://www.johnshopkins.edu/press/books/matrix-computations" target="_blank" rel="noopener">
+      <div class="book-num">13</div>
+      <div class="book-tags"><span class="primary">圣经 · 工程参考</span><span class="secondary">Golub & Van Loan</span></div>
+      <div class="book-title"><em>Matrix</em> Computations</div>
+      <div class="book-meta">Gene H. Golub · Charles F. Van Loan · 第 4 版</div>
+      <div class="book-year">2013 · Johns Hopkins · 756 pages</div>
+      <div class="book-desc">矩阵计算的"大辞典"。每一个数值算法的稳定性分析、运算量计算、实现细节都在这里。LAPACK、cuBLAS、BLAS 的设计蓝本。对想写高性能训练代码的人是必备。</div>
+      <div class="book-why">每个工业级数值算法背后都有 Golub。</div>
+      <div class="book-footer"><span>johnshopkins</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-lin">
+  <p>矩阵分析的精髓,在于学会把一个矩阵<em>不等式</em>看成一个 <em>几何事实</em>。</p>
+  <div class="attr">— Rajendra Bhatia · Indian Statistical Institute</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK II: 分析 + 优化 -->
+<!-- ============================================ -->
+<section class="track-header h-cal" id="track-cal">
+  <div class="bignum">II</div>
+  <div class="tag">Track II · Analysis, Functional Analysis & Advanced Optimization</div>
+  <h2>第二卷 · <em>分析</em><br>与凸优化</h2>
+  <div class="intro">
+    <strong>高阶"微积分"其实已经不是微积分。</strong>它是实分析、泛函分析、凸分析、变分法。
+    这些是证明深度学习收敛性、泛化性、采样算法正确性的语言。
+    <em>最优传输</em>作为新兴方向,连接了概率、几何与 AI。
+  </div>
+  <div class="directions">
+    <div class="chip">实分析</div>
+    <div class="chip">泛函分析</div>
+    <div class="chip">凸分析</div>
+    <div class="chip">最优传输</div>
+    <div class="chip">变分法</div>
+    <div class="chip">Banach/Hilbert 空间</div>
+  </div>
+</section>
+
+<!-- Tier 1 · 实分析 · 泛函分析 -->
+<section class="tier-band band-cal">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">II.</span>Tier 1 · Real & Functional Analysis</div>
+      <h3>实 · <em>泛函</em>分析</h3>
+    </div>
+    <div class="tier-desc">
+      深度学习理论所有"定理"都建立在实分析和泛函分析之上。收敛、连续、紧性、Banach 空间 —— 没有这些,任何现代 ML 理论论文都读不懂。
+      <div class="prereq-line"><strong>先修</strong>:Spivak 或 Rudin PMA(小红本)级别的单变量分析。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://www.amazon.com/Real-Complex-Analysis-Walter-Rudin/dp/0070542341" target="_blank" rel="noopener">
+      <div class="book-num">14</div>
+      <div class="book-tags"><span class="primary">★ 经典 · Rudin 大红本</span><span class="secondary">McGraw-Hill</span></div>
+      <div class="book-title">Real & Complex<br><em>Analysis</em></div>
+      <div class="book-meta">Walter Rudin · 第 3 版</div>
+      <div class="book-year">1987 · McGraw-Hill · 416 pages</div>
+      <div class="book-desc">实分析研究生的标准教材。Lebesgue 测度、Lp 空间、Radon-Nikodym、Fourier 分析、Hilbert 空间 —— 每章都是精雕细琢。风格极其简洁,读起来像一场智力锻炼。</div>
+      <div class="book-why">读完大红本你就具备了真正意义上的"分析家直觉"。</div>
+      <div class="book-footer"><span>mcgraw-hill</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-0-387-70914-7" target="_blank" rel="noopener">
+      <div class="book-num">15</div>
+      <div class="book-tags"><span class="primary">★ 泛函分析</span><span class="secondary">Brezis · 新经典</span></div>
+      <div class="book-title"><em>Functional Analysis</em>, Sobolev Spaces and PDEs</div>
+      <div class="book-meta">Haïm Brezis</div>
+      <div class="book-year">2010 · Springer Universitext · 600 pages</div>
+      <div class="book-desc">泛函分析现代最好的一本。Banach/Hilbert 空间、紧算子、谱理论、Sobolev 空间、弱收敛。对最优传输、扩散模型、PINN 的理论分析都是基础。</div>
+      <div class="book-why">读完 Brezis,你能看懂任何"无穷维"的论文语言。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://www.amazon.com/Real-Analysis-Modern-Techniques-Applications/dp/0471317160" target="_blank" rel="noopener">
+      <div class="book-num">16</div>
+      <div class="book-tags"><span class="primary">实分析参考</span><span class="secondary">Folland</span></div>
+      <div class="book-title">Real <em>Analysis</em></div>
+      <div class="book-meta">Gerald B. Folland · 第 2 版</div>
+      <div class="book-year">1999 · Wiley · 386 pages</div>
+      <div class="book-desc">比 Rudin 更详细,解释更多。多数 AI 研究者把它当做 Rudin 的备用参考书。测度、积分、Lp 空间、Fourier、概率视角一应俱全。</div>
+      <div class="book-why">Rudin 跳过的步骤,在 Folland 里都有。</div>
+      <div class="book-footer"><span>wiley</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://www.cambridge.org/highereducation/books/analysis-i-iii/E8E1E86B77DB87E28F0D92BE5D64D5F6" target="_blank" rel="noopener">
+      <div class="book-num">17</div>
+      <div class="book-tags"><span class="primary">Tao · 分析三卷</span><span class="secondary">极友好</span></div>
+      <div class="book-title"><em>Analysis</em> I–III</div>
+      <div class="book-meta">Terence Tao</div>
+      <div class="book-year">2006–2016 · Springer/TRIM</div>
+      <div class="book-desc">Tao 从 UCLA 本科生课起家的分析教材三卷。一步一步重建实分析 —— 从自然数开始。读起来像有老师陪你推演。适合自学者。</div>
+      <div class="book-why">如果 Rudin 太硬,就从 Tao 开始。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-4" href="https://www.sciencedirect.com/book/9780123705495/functional-analysis" target="_blank" rel="noopener">
+      <div class="book-num">18</div>
+      <div class="book-tags"><span class="primary">经典 · Reed-Simon</span><span class="secondary">物理学家视角</span></div>
+      <div class="book-title">Functional <em>Analysis</em></div>
+      <div class="book-meta">Michael Reed · Barry Simon · Vol. I</div>
+      <div class="book-year">1980 · Academic Press · 400 pages</div>
+      <div class="book-desc">四卷本 "Methods of Modern Mathematical Physics" 的第一卷。从谱理论到无界算子,写得非常直接。对量子相关 AI 或神经切核场理论有帮助。</div>
+      <div class="book-why">量子启发 ML(如量子神经网络)的数学基础。</div>
+      <div class="book-footer"><span>academic press</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 2 · 凸分析 · 高阶优化 -->
+<section class="tier-band band-cal">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">II.</span>Tier 2 · Convex & Non-Convex Optimization</div>
+      <h3>凸 <em>与</em> 非凸优化</h3>
+    </div>
+    <div class="tier-desc">
+      超越 Boyd 入门那本。凸分析、Nesterov 的加速方法、分布鲁棒优化、非凸收敛理论 —— 都在这里。做理论 ML 研究绕不开。
+      <div class="prereq-line"><strong>先修</strong>:Boyd 凸优化已读 + 实分析基础。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://press.princeton.edu/books/paperback/9780691015866/convex-analysis" target="_blank" rel="noopener">
+      <div class="book-num">19</div>
+      <div class="book-tags"><span class="primary">★ 凸分析圣经</span><span class="secondary">Rockafellar</span></div>
+      <div class="book-title"><em>Convex</em> Analysis</div>
+      <div class="book-meta">R. Tyrrell Rockafellar</div>
+      <div class="book-year">1970 · Princeton · 472 pages</div>
+      <div class="book-desc">凸分析学科的定义之作。凸集、凸函数、对偶、subgradient 的所有理论都建立在这本书里。Boyd 是"应用工程师版凸优化",Rockafellar 才是"真正的数学"。</div>
+      <div class="book-why">现代优化理论的每一个结果都在引用它。</div>
+      <div class="book-footer"><span>princeton</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-319-91578-4" target="_blank" rel="noopener">
+      <div class="book-num">20</div>
+      <div class="book-tags"><span class="primary">★ Nesterov · 现代</span><span class="secondary">加速方法之父</span></div>
+      <div class="book-title">Lectures on <em>Convex Optimization</em></div>
+      <div class="book-meta">Yurii Nesterov · 第 2 版</div>
+      <div class="book-year">2018 · Springer · 589 pages</div>
+      <div class="book-desc">Nesterov 亲自写的教材。加速梯度法、interior-point、随机优化、复杂度分析 —— Adam、Nesterov momentum 这些 ML 优化器的理论基础在这里。</div>
+      <div class="book-why">Adam 背后的数学,来自 Nesterov 的思想。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://web.stanford.edu/~boyd/papers/prox_algs.html" target="_blank" rel="noopener">
+      <div class="book-num">21</div>
+      <div class="book-tags"><span class="primary">现代方法</span><span class="secondary">Proximal / Splitting</span></div>
+      <div class="book-title"><em>Proximal</em> Algorithms</div>
+      <div class="book-meta">Neal Parikh · Stephen Boyd</div>
+      <div class="book-year">2014 · Foundations and Trends · 免费 PDF</div>
+      <div class="book-desc">proximal 方法是现代大规模优化的核心 —— ADMM、FISTA、splitting,都是 proximal 操作的变种。深度学习里的 L1 正则、鲁棒优化都离不开。</div>
+      <div class="book-why">压缩感知、稀疏学习论文里几乎每一行都在用。</div>
+      <div class="book-footer"><span>stanford.edu/~boyd</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.nowpublishers.com/article/Details/MAL-058" target="_blank" rel="noopener">
+      <div class="book-num">22</div>
+      <div class="book-tags"><span class="primary">非凸优化综述</span><span class="secondary">Jain · Kar</span></div>
+      <div class="book-title">Non-Convex <em>Optimization</em> for ML</div>
+      <div class="book-meta">Prateek Jain · Purushottam Kar</div>
+      <div class="book-year">2017 · Foundations and Trends · 免费</div>
+      <div class="book-desc">为数不多的非凸优化系统性综述。覆盖投影梯度、交替最小化、EM、矩阵分解。深度学习损失曲面为什么"能被 SGD 找到全局最优",在这里能找到证据。</div>
+      <div class="book-why">SGD 在非凸世界依然能工作,有数学原因的。</div>
+      <div class="book-footer"><span>nowpublishers</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 3 · 最优传输 -->
+<section class="tier-band band-cal">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">II.</span>Tier 3 · Optimal Transport</div>
+      <h3>最优<em>传输</em></h3>
+    </div>
+    <div class="tier-desc">
+      近年 AI 里最热的数学方向之一。Wasserstein 距离、Sinkhorn 算法、流匹配 —— 扩散模型、GAN、生成建模都依赖这一层。
+      <div class="prereq-line"><strong>先修</strong>:实分析 + 概率论。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://optimaltransport.github.io/" target="_blank" rel="noopener">
+      <div class="book-num">23</div>
+      <div class="book-tags"><span class="primary">★ 计算 OT 入门</span><span class="secondary">Peyré · Cuturi · 免费</span></div>
+      <div class="book-title">Computational <em>Optimal Transport</em></div>
+      <div class="book-meta">Gabriel Peyré · Marco Cuturi</div>
+      <div class="book-year">2019 · Foundations and Trends · 免费 PDF</div>
+      <div class="book-desc">最优传输在数据科学里的应用。Sinkhorn、entropic regularization、Wasserstein GANs、重心问题。所有代码都开源在配套网站。</div>
+      <div class="book-why">进入扩散模型和流匹配的最好起点。</div>
+      <div class="book-footer"><span>optimaltransport.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-319-20828-2" target="_blank" rel="noopener">
+      <div class="book-num">24</div>
+      <div class="book-tags"><span class="primary">教材级 OT</span><span class="secondary">Santambrogio</span></div>
+      <div class="book-title">Optimal Transport for <em>Applied Mathematicians</em></div>
+      <div class="book-meta">Filippo Santambrogio</div>
+      <div class="book-year">2015 · Birkhäuser · 353 pages</div>
+      <div class="book-desc">OT 里最好的教材。数学严格但可读,覆盖动力学视角(Benamou-Brenier)、PDE 联系。对搞扩散模型或 score matching 的人极有价值。</div>
+      <div class="book-why">流匹配、连续归一化流背后的几何都在这里。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/978-3-540-71050-9" target="_blank" rel="noopener">
+      <div class="book-num">25</div>
+      <div class="book-tags"><span class="primary">Fields 奖得主巨著</span><span class="secondary">Villani</span></div>
+      <div class="book-title"><em>Optimal Transport</em>: Old and New</div>
+      <div class="book-meta">Cédric Villani</div>
+      <div class="book-year">2008 · Springer Grundlehren · 998 pages</div>
+      <div class="book-desc">Villani 因为这本书拿了 2014 年 Doob 奖。最优传输的"圣经",千页巨著。把 OT 连接到 Riemann 几何、Ricci 曲率、信息几何 —— 是 AI 数学未来十年最重要的思想源。</div>
+      <div class="book-why">Grant Sanderson 曾说:"如果 AI 有一本圣经,这是它的候选之一。"</div>
+      <div class="book-footer"><span>springer · Grundlehren 338</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-cal">
+  <p>凸分析与最优传输的融合,将会是下一代机器学习的<em>基础语言</em>。</p>
+  <div class="attr">— Cédric Villani · Fields Medalist</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK III: 测度论 · 高维概率 -->
+<!-- ============================================ -->
+<section class="track-header h-pro" id="track-pro">
+  <div class="bignum">III</div>
+  <div class="tag">Track III · Measure-Theoretic & High-Dimensional Probability</div>
+  <h2>第三卷 · <em>测度论</em><br>与高维概率</h2>
+  <div class="intro">
+    <strong>现代概率论建立在测度论之上。</strong>Durrett、Billingsley、Williams 是研究生概率的三座大山;
+    Vershynin、Wainwright 把这一套搬进了数据科学 —— 高维集中、随机矩阵、经验过程 —— 全部都是理解深度学习泛化性的直接工具。
+  </div>
+  <div class="directions">
+    <div class="chip">测度论概率</div>
+    <div class="chip">鞅论</div>
+    <div class="chip">Brown 运动</div>
+    <div class="chip">集中不等式</div>
+    <div class="chip">高维几何</div>
+    <div class="chip">经验过程</div>
+    <div class="chip">随机过程</div>
+  </div>
+</section>
+
+<!-- Tier 1 · 测度论概率 -->
+<section class="tier-band band-pro">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 1 · Measure-Theoretic Probability</div>
+      <h3>测度论<em>概率</em></h3>
+    </div>
+    <div class="tier-desc">
+      严格的概率论必须建立在测度论上。条件期望、鞅、Markov 过程的严格处理 —— 不经过这一关,就无法真正理解 SDE、扩散过程、RL 的理论。
+      <div class="prereq-line"><strong>先修</strong>:Rudin 大红本 或 Folland,掌握 Lebesgue 测度。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://services.math.duke.edu/~rtd/PTE/pte.html" target="_blank" rel="noopener">
+      <div class="book-num">26</div>
+      <div class="book-tags"><span class="primary">★ 研究生标准</span><span class="secondary">Durrett · 免费 PDF</span></div>
+      <div class="book-title">Probability: <em>Theory</em> and Examples</div>
+      <div class="book-meta">Rick Durrett · 第 5 版</div>
+      <div class="book-year">2019 · Cambridge · 免费作者网盘</div>
+      <div class="book-desc">美国研究生概率论最常用教材之一。测度论基础、鞅、Markov 链、布朗运动一一展开。风格紧凑,每个例子都抓要害。作者 Duke 官网提供免费 PDF。</div>
+      <div class="book-why">Berkeley、MIT、Stanford 的概率资格考都以它为基础。</div>
+      <div class="book-footer"><span>services.math.duke.edu/~rtd</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.amazon.com/Probability-Measure-Patrick-Billingsley/dp/1118122372" target="_blank" rel="noopener">
+      <div class="book-num">27</div>
+      <div class="book-tags"><span class="primary">★ 经典</span><span class="secondary">Billingsley · 35 周年版</span></div>
+      <div class="book-title">Probability <em>and Measure</em></div>
+      <div class="book-meta">Patrick Billingsley · Anniversary Edition</div>
+      <div class="book-year">2012 · Wiley · 624 pages</div>
+      <div class="book-desc">另一个主流选择。把测度论和概率论交织讲 —— 概率问题引出测度论,测度论再反哺概率。写作风格极美,不少人觉得它是史上最优雅的概率教材。</div>
+      <div class="book-why">Durrett 和 Billingsley,选一个对味的就行。</div>
+      <div class="book-footer"><span>wiley</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/probability-with-martingales/B4B743B5DBCF80AA7B9C2B07F8842A9C" target="_blank" rel="noopener">
+      <div class="book-num">28</div>
+      <div class="book-tags"><span class="primary">Williams · 清晰</span><span class="secondary">鞅路线</span></div>
+      <div class="book-title">Probability with <em>Martingales</em></div>
+      <div class="book-meta">David Williams</div>
+      <div class="book-year">1991 · Cambridge · 265 pages</div>
+      <div class="book-desc">专门从<strong>鞅</strong>的角度讲概率。薄一点,读起来轻松一些。鞅是 RL、在线学习、stochastic approximation 的基本工具 —— 必学。</div>
+      <div class="book-why">鞅理论是 RL 算法收敛证明的标准工具。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/real-analysis-and-probability/34E2CB9E6E1A5DAC2B77C5E26C2CAE6B" target="_blank" rel="noopener">
+      <div class="book-num">29</div>
+      <div class="book-tags"><span class="primary">整合版</span><span class="secondary">Dudley</span></div>
+      <div class="book-title"><em>Real Analysis</em> and Probability</div>
+      <div class="book-meta">R. M. Dudley</div>
+      <div class="book-year">2002 · Cambridge · 555 pages</div>
+      <div class="book-desc">把实分析和概率论整合在一本书。特别值得读的是经验过程和 Donsker 定理那几章 —— 这是现代统计学习理论(VC 维、Rademacher 复杂度)的基石。</div>
+      <div class="book-why">统计学习理论证明背后的分析工具都在这里。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 2 · 高维概率 · 集中不等式 -->
+<section class="tier-band band-pro">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 2 · High-Dim Probability · Concentration</div>
+      <h3>高维<em>概率</em>与集中现象</h3>
+    </div>
+    <div class="tier-desc">
+      <strong>这一层是 AI 理论的核心工具。</strong>尾界、sub-Gaussian、Johnson-Lindenstrauss、Rademacher 复杂度 —— 每一个证明神经网络泛化性、样本复杂度、MCMC 收敛的论文都在用。
+      <div class="prereq-line"><strong>先修</strong>:Tier 1 一本 + 本科线代扎实。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html" target="_blank" rel="noopener">
+      <div class="book-num">30</div>
+      <div class="book-tags"><span class="primary">★★ 必读 · 这卷的核心</span><span class="secondary">Vershynin · Cambridge · 免费预览</span></div>
+      <div class="book-title">High-Dimensional <em>Probability</em></div>
+      <div class="book-meta">Roman Vershynin · 2026 第 2 版</div>
+      <div class="book-year">2018 / 2026 · Cambridge Series 47 · 免费 PDF</div>
+      <div class="book-desc">2019 年 PROSE Awards 数学类获奖书。Terence Tao 评价"这是这个领域期待已久的教科书"。集中不等式、覆盖数、随机矩阵、嵌入理论 —— AI 理论研究者人人一本。作者主页提供 2026 年新版免费 PDF。</div>
+      <div class="book-why">如果这一卷你只读一本,就是它。</div>
+      <div class="book-footer"><span>math.uci.edu/~rvershyn</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://www.cambridge.org/highereducation/books/highdimensional-statistics/8A91ECEEC38F46DAB53E9FF8757C7A4E" target="_blank" rel="noopener">
+      <div class="book-num">31</div>
+      <div class="book-tags"><span class="primary">★★ 必读</span><span class="secondary">Wainwright · Berkeley</span></div>
+      <div class="book-title">High-Dimensional <em>Statistics</em>: A Non-Asymptotic Viewpoint</div>
+      <div class="book-meta">Martin J. Wainwright · Cambridge Series 48</div>
+      <div class="book-year">2019 · Cambridge · 552 pages</div>
+      <div class="book-desc">Berkeley 的 Wainwright 用一本书整理完了高维统计的全部工具:尾界、集中、empirical process、sparse 估计、随机矩阵。Larry Wasserman 评价"这将是该领域未来多年的标准参考"。</div>
+      <div class="book-why">读懂 Lasso、矩阵补全、Transformer 泛化理论的必经之路。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://academic.oup.com/book/26549" target="_blank" rel="noopener">
+      <div class="book-num">32</div>
+      <div class="book-tags"><span class="primary">集中经典</span><span class="secondary">Boucheron et al.</span></div>
+      <div class="book-title"><em>Concentration</em> Inequalities: A Nonasymptotic Theory</div>
+      <div class="book-meta">Boucheron · Lugosi · Massart</div>
+      <div class="book-year">2013 · Oxford · 496 pages</div>
+      <div class="book-desc">集中不等式的百科。从 Hoeffding 到 Talagrand 不等式,每一个现代集中结果的证明都在这里。做理论 ML 避不开。</div>
+      <div class="book-why">Talagrand 不等式 —— 统计学习理论的顶点。</div>
+      <div class="book-footer"><span>academic.oup.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/empirical-processes-in-m-estimation/D3C5A3E6E36D3A9A5F9B3A6F92D61F01" target="_blank" rel="noopener">
+      <div class="book-num">33</div>
+      <div class="book-tags"><span class="primary">经验过程</span><span class="secondary">van der Vaart · Wellner</span></div>
+      <div class="book-title">Weak Convergence and <em>Empirical Processes</em></div>
+      <div class="book-meta">van der Vaart · Wellner</div>
+      <div class="book-year">1996 · Springer · 508 pages</div>
+      <div class="book-desc">经验过程理论的标准参考。VC 维、bracketing 熵、uniform laws —— 统计学习理论的所有尾界都从这里推出。Wainwright 的书也在大量引用它。</div>
+      <div class="book-why">泛化界证明的"上游源头"。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 3 · 随机过程 · 随机分析 -->
+<section class="tier-band band-pro">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 3 · Stochastic Processes & Analysis</div>
+      <h3>随机过程 <em>&</em> 随机分析</h3>
+    </div>
+    <div class="tier-desc">
+      扩散模型、score matching、SDE-based 生成模型 —— 这些 AI 前沿直接依赖<strong>随机微分方程</strong>和 <strong>Itô 积分</strong>。
+      <div class="prereq-line"><strong>先修</strong>:测度论概率(Durrett) + 鞅论。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-14394-6" target="_blank" rel="noopener">
+      <div class="book-num">34</div>
+      <div class="book-tags"><span class="primary">★ SDE 入门首选</span><span class="secondary">Øksendal</span></div>
+      <div class="book-title">Stochastic <em>Differential Equations</em></div>
+      <div class="book-meta">Bernt Øksendal · 第 6 版</div>
+      <div class="book-year">2003 · Springer · 379 pages</div>
+      <div class="book-desc">SDE 最友好的研究生入门教材。Itô 积分、Itô 公式、SDE 数值解、Feynman-Kac —— 这是扩散模型的直接数学基础。</div>
+      <div class="book-why">扩散模型 (DDPM) 论文里 "reverse-time SDE" 背后的数学在这里。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4612-0949-2" target="_blank" rel="noopener">
+      <div class="book-num">35</div>
+      <div class="book-tags"><span class="primary">权威参考</span><span class="secondary">Karatzas · Shreve</span></div>
+      <div class="book-title">Brownian Motion and <em>Stochastic Calculus</em></div>
+      <div class="book-meta">Ioannis Karatzas · Steven E. Shreve</div>
+      <div class="book-year">1991 · Springer · 470 pages</div>
+      <div class="book-desc">随机分析的权威教材。Brown 运动、鞅、Itô、局部时间、扩散过程 —— 完整而严格。想做扩散生成建模的理论研究,要反复看的工具书。</div>
+      <div class="book-why">金融、物理、AI 通用的随机分析语言。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/978-3-540-28999-2" target="_blank" rel="noopener">
+      <div class="book-num">36</div>
+      <div class="book-tags"><span class="primary">Grundlehren 系列</span><span class="secondary">Revuz · Yor</span></div>
+      <div class="book-title">Continuous Martingales and <em>Brownian Motion</em></div>
+      <div class="book-meta">Daniel Revuz · Marc Yor · 第 3 版</div>
+      <div class="book-year">2005 · Springer Grundlehren · 602 pages</div>
+      <div class="book-desc">随机分析的"高级字典"。鞅、Brownian motion、局部时、Markov 性质 —— 每一个技术结果都有完整证明。是做理论 SDE / 生成模型的人最终回头参考的书。</div>
+      <div class="book-why">读完你可以看懂任何一篇关于扩散模型理论的论文。</div>
+      <div class="book-footer"><span>springer · Grundlehren 293</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-pro">
+  <p>高维概率里的 <em>集中现象</em> —— 即大多数高维体积分布在<em>细壳</em>上 —— 是整个机器学习理论的物理直觉。</p>
+  <div class="attr">— Roman Vershynin · UC Irvine</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK IV: AI 理论前线 -->
+<!-- ============================================ -->
+<section class="track-header h-mix" id="track-mix">
+  <div class="bignum">IV</div>
+  <div class="tag">Track IV · AI Theory Frontier</div>
+  <h2>第四卷 · <em>AI 理论</em><br>前线</h2>
+  <div class="intro">
+    <strong>这些书假设你已经读完了前三卷。</strong>它们不讲"什么是线代/概率/优化",而是直接进入
+    <em>神经网络的数学分析</em>、<em>深度学习理论</em>、<em>现代统计学习</em>。ICML / NeurIPS / COLT 论文的基础参考。
+  </div>
+  <div class="directions">
+    <div class="chip">神经正切核</div>
+    <div class="chip">Mean Field</div>
+    <div class="chip">统计学习理论</div>
+    <div class="chip">信息几何</div>
+    <div class="chip">采样算法</div>
+    <div class="chip">泛化界</div>
+  </div>
+</section>
+
+<section class="tier-band band-mix">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">IV.</span>The Frontier</div>
+      <h3>前线<em>书单</em></h3>
+    </div>
+    <div class="tier-desc">
+      最后一层。每一本都是 <strong>研究者级别</strong>的深度学习理论专书,读时需要前三卷所有工具就位。
+      <div class="prereq-line"><strong>先修</strong>:前三卷都至少读完 Tier 1,有能力写证明。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://arxiv.org/abs/2407.18384" target="_blank" rel="noopener">
+      <div class="book-num">37</div>
+      <div class="book-tags"><span class="primary">★ DL 理论综述</span><span class="secondary">arXiv · 2026.01 更新</span></div>
+      <div class="book-title">Mathematical Theory of <em>Deep Learning</em></div>
+      <div class="book-meta">Philipp Petersen · Jakob Zech</div>
+      <div class="book-year">2024 / v4: 2026.01 · arXiv:2407.18384</div>
+      <div class="book-desc">近似理论、优化理论、统计学习理论三大支柱构建的 DL 完整数学框架。目前理解"神经网络为什么能工作"最系统的一本书,且仍在更新。</div>
+      <div class="book-why">AI 理论的当代标准教材。</div>
+      <div class="book-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://mathdl.github.io/" target="_blank" rel="noopener">
+      <div class="book-num">38</div>
+      <div class="book-tags"><span class="primary">AMS 研究生教材</span><span class="secondary">2025 新书</span></div>
+      <div class="book-title">Mathematical <em>Foundations</em> of Deep Learning</div>
+      <div class="book-meta">Spiliopoulos · Sowers · Sirignano</div>
+      <div class="book-year">2025 · AMS GSM 252 · 含代码</div>
+      <div class="book-desc">新出版的 AMS 研究生教材。反向传播理论、SGD 收敛性、neural ODE、mean field 极限、分布式训练 —— 每章都是一篇独立专题论文的深度。</div>
+      <div class="book-why">最新、最完整的深度学习数学教材。</div>
+      <div class="book-footer"><span>mathdl.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6" target="_blank" rel="noopener">
+      <div class="book-num">39</div>
+      <div class="book-tags"><span class="primary">★ 统计学习理论</span><span class="secondary">免费 PDF</span></div>
+      <div class="book-title">Understanding <em>Machine Learning</em></div>
+      <div class="book-meta">Shai Shalev-Shwartz · Shai Ben-David</div>
+      <div class="book-year">2014 · Cambridge · 作者提供免费 PDF</div>
+      <div class="book-desc">统计学习理论的标准研究生教材。PAC 学习、VC 维、Rademacher 复杂度、boosting、SVM、在线学习、多任务学习。数学严格而自包含。</div>
+      <div class="book-why">"为什么深度学习能泛化"这一问题的经典工具都在这里。</div>
+      <div class="book-footer"><span>cambridge.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/foundations-of-machine-learning/1F5DFAE1F1B57E9AD1D6D3345F6C0E3A" target="_blank" rel="noopener">
+      <div class="book-num">40</div>
+      <div class="book-tags"><span class="primary">NYU 教材</span><span class="secondary">Mohri et al.</span></div>
+      <div class="book-title"><em>Foundations of</em> Machine Learning</div>
+      <div class="book-meta">Mehryar Mohri · Rostamizadeh · Talwalkar · 第 2 版</div>
+      <div class="book-year">2018 · MIT Press · 504 pages</div>
+      <div class="book-desc">NYU 博士课程教材。和 Shalev-Shwartz 风格互补 —— Mohri 更偏理论界与算法分析的结合,讲 Rademacher 界特别清楚。</div>
+      <div class="book-why">两本统计学习理论书,选一个对胃口的。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-4-431-55978-8" target="_blank" rel="noopener">
+      <div class="book-num">41</div>
+      <div class="book-tags"><span class="primary">信息几何</span><span class="secondary">Amari · 权威</span></div>
+      <div class="book-title">Information <em>Geometry</em> and Its Applications</div>
+      <div class="book-meta">Shun-ichi Amari</div>
+      <div class="book-year">2016 · Springer · 374 pages</div>
+      <div class="book-desc">Amari 是信息几何创始人。Fisher 信息矩阵、自然梯度、指数族的几何结构 —— 现代 ML 里的 natural gradient、EM、策略梯度都来自这里。</div>
+      <div class="book-why">Natural gradient 不是"Adam 的亲戚",它有深刻的几何含义。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cs.cornell.edu/jeh/book.pdf" target="_blank" rel="noopener">
+      <div class="book-num">42</div>
+      <div class="book-tags"><span class="primary">基础数学综合</span><span class="secondary">免费 PDF · Cornell</span></div>
+      <div class="book-title">Foundations of <em>Data Science</em></div>
+      <div class="book-meta">Avrim Blum · John Hopcroft · Ravindran Kannan</div>
+      <div class="book-year">2020 · Cambridge · 免费 PDF</div>
+      <div class="book-desc">从高维几何到随机游走到谱方法,全部以"理论计算机科学视角"展开。算法分析和 ML 理论之间的最佳连接。</div>
+      <div class="book-why">TCS 背景的 ML 研究者必读。</div>
+      <div class="book-footer"><span>cs.cornell.edu/jeh</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://arxiv.org/abs/2106.10165" target="_blank" rel="noopener">
+      <div class="book-num">43</div>
+      <div class="book-tags"><span class="primary">★ 神经网络物理视角</span><span class="secondary">Roberts · Yaida · arXiv</span></div>
+      <div class="book-title">The Principles of <em>Deep Learning Theory</em></div>
+      <div class="book-meta">Daniel A. Roberts · Sho Yaida · Boris Hanin</div>
+      <div class="book-year">2022 · Cambridge · arXiv 免费 · 472 pages</div>
+      <div class="book-desc">从重整化群、有效场论(量子场论)的视角构建深度学习理论。Criticality、相变、无限宽极限。这本书是物理和 ML 的当代最深融合。</div>
+      <div class="book-why">物理学背景的 AI 研究者最喜欢的一本书。</div>
+      <div class="book-footer"><span>arxiv.org/abs/2106.10165</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CLOSING · 研究方向路径 -->
+<!-- ============================================ -->
+<section class="closing">
+  <div class="label">§ Directions · 按研究方向的重点书</div>
+  <h2>三条<em>研究方向</em>的聚焦路径</h2>
+  <div class="closing-grid">
+    <div class="closing-card c1">
+      <div class="tag">Direction A</div>
+      <h4>扩散模型 · <em>生成式 AI</em></h4>
+      <ul>
+        <li>Øksendal · SDE<em>#34 · Itô 计算,DDPM 的语言</em></li>
+        <li>Peyré & Cuturi · Computational OT<em>#23 · Wasserstein 距离</em></li>
+        <li>Santambrogio · OT for Applied Math<em>#24 · 流匹配的几何</em></li>
+        <li>Villani · Optimal Transport<em>#25 · 最深入的一层</em></li>
+        <li>Vershynin · High-Dim Prob<em>#30 · 集中不等式</em></li>
+      </ul>
+    </div>
+    <div class="closing-card c2">
+      <div class="tag">Direction B</div>
+      <h4>大模型训练 · <em>优化理论</em></h4>
+      <ul>
+        <li>Rockafellar · Convex Analysis<em>#19 · 凸分析底层</em></li>
+        <li>Nesterov · Lectures on Convex Opt<em>#20 · 加速法理论</em></li>
+        <li>Jain & Kar · Non-Convex Opt for ML<em>#22 · SGD 在非凸</em></li>
+        <li>Tao · Random Matrix Theory<em>#10 · 宽网络分析</em></li>
+        <li>Golub & Van Loan · Matrix Computations<em>#13 · 数值实现</em></li>
+      </ul>
+    </div>
+    <div class="closing-card c3">
+      <div class="tag">Direction C</div>
+      <h4>学习理论 · <em>泛化分析</em></h4>
+      <ul>
+        <li>Wainwright · High-Dim Stats<em>#31 · 核心工具箱</em></li>
+        <li>Boucheron et al. · Concentration<em>#32 · 所有尾界</em></li>
+        <li>van der Vaart & Wellner · Empirical Proc<em>#33 · 上游理论</em></li>
+        <li>Shalev-Shwartz & Ben-David<em>#39 · PAC 与 VC 维</em></li>
+        <li>Mohri et al. · Foundations of ML<em>#40 · Rademacher 界</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<footer class="final">
+  <div class="last-word">
+    四十余本研究生级别的书 ——<br>
+    <em>不是用来炫耀的书单</em>,<br>
+    而是一份愿意在 AI 理论上<br>
+    走得更远的地图。
+  </div>
+  <div class="notes">
+    <h5>§ 阅读建议</h5>
+    <p><strong>不要试图读完所有书。</strong>每条主线选 Tier 1 + Tier 2 里 1-2 本主攻,其它当参考。AI 研究者的书架上往往有 30 本书,但真正读完的只有 5 本。</p>
+    <p><strong>搭配论文读。</strong>这些书的目的是让你能读论文,不是替代论文。拿 NeurIPS 一篇理论论文,遇到看不懂的技术词就翻到对应章节。</p>
+    <p><strong>写证明比读证明重要。</strong>Bhatia、Vershynin、Wainwright 的价值,在于自己动笔推导那些不等式。</p>
+    <p><strong>没有捷径。</strong>这一层的书每一本都要几个月。但读完任何一本,都会永久改变你看问题的深度。</p>
+  </div>
+</footer>
+
+<footer class="end">
+  矩阵论 · 随机分析 · 最优传输 · — · The Graduate Edition —
+</footer>
+
+</div>
+</body>
+</html>

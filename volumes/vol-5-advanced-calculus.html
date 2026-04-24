@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五卷 · 微积分的高阶形态 → AI 研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #ebe3d4;
+    --ink-2: #c9bfa9;
+    --paper: #12140f;
+    --paper-2: #1a1c16;
+    --paper-3: #25281e;
+
+    --moss:    #7ba05b;  /* 微分几何 */
+    --cobalt:  #5f87bd;  /* 李群表示 */
+    --amber:   #c8892c;  /* PDE/变分 */
+    --coral:   #d4603a;  /* 流形优化 */
+    --lilac:   #9d88c7;  /* 随机分析 AI */
+    --gold:    #d4af37;  /* 融合 */
+
+    --muted: #7a7060;
+    --muted-2: #5a5144;
+    --rule: #3a3c30;
+    --rule-soft: rgba(235,227,212,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* film grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.28;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1, 0 0 0 0 1, 0 0 0 0 1, 0 0 0 0.1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(123,160,91,0.06), transparent 50%),
+      radial-gradient(ellipse at 90% 40%, rgba(95,135,189,0.05), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(200,137,44,0.04), transparent 60%);
+  }
+
+  .wrap { position: relative; z-index: 2; }
+
+  /* ============ MASTHEAD ============ */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  header.masthead .mark {
+    color: var(--moss);
+    letter-spacing: 0.3em;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 110px 40px 90px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero .kicker::before {
+    content: "";
+    width: 50px;
+    height: 1px;
+    background: var(--moss);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(54px, 8.5vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero h1 .moss { color: var(--moss); }
+  .hero h1 .amber { color: var(--amber); }
+  .hero h1 .cobalt { color: var(--cobalt); }
+  .hero h1 .thin {
+    font-weight: 300;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .hero .lede {
+    max-width: 780px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 500; }
+  .hero .lede em { font-style: italic; color: var(--moss); }
+
+  .hero .callout {
+    margin-top: 40px;
+    padding: 24px 32px;
+    border-left: 3px solid var(--moss);
+    background: rgba(123,160,91,0.06);
+    max-width: 780px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .hero .callout strong { color: var(--moss); font-weight: 600; }
+  .hero .callout em { font-style: italic; color: var(--ink); }
+
+  /* Why this volume exists */
+  .why-section {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .why-section .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .why-section h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 30px;
+    margin-bottom: 28px;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .why-section h3 em { font-style: italic; color: var(--moss); }
+  .why-rows {
+    display: grid;
+    gap: 12px;
+  }
+  .why-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .why-row .from {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .why-row .arrow {
+    text-align: center;
+    color: var(--moss);
+    font-weight: 300;
+    font-size: 20px;
+  }
+  .why-row .to {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .why-row .to em { font-style: italic; color: var(--moss); }
+
+  /* ============ NAV ============ */
+  .track-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 40px;
+    display: flex;
+    gap: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .track-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .track-nav a:hover { color: var(--ink); }
+  .track-nav .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .track-nav .n-diff .dot { background: var(--moss); }
+  .track-nav .n-lie .dot { background: var(--cobalt); }
+  .track-nav .n-pde .dot { background: var(--amber); }
+  .track-nav .n-man .dot { background: var(--coral); }
+  .track-nav .n-sde .dot { background: var(--lilac); }
+  .track-nav .n-mix .dot { background: var(--gold); }
+
+  /* ============ TRACK HEADER ============ */
+  .track-header {
+    padding: 120px 40px 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .track-header .bignum {
+    position: absolute;
+    top: 40px; right: 40px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28vw;
+    line-height: 1;
+    opacity: 0.055;
+    pointer-events: none;
+    user-select: none;
+    color: var(--ink);
+  }
+  .track-header .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .track-header .tag::before {
+    content: ""; width: 40px; height: 1px;
+  }
+  .track-header.h-diff .tag { color: var(--moss); }
+  .track-header.h-diff .tag::before { background: var(--moss); }
+  .track-header.h-lie .tag { color: var(--cobalt); }
+  .track-header.h-lie .tag::before { background: var(--cobalt); }
+  .track-header.h-pde .tag { color: var(--amber); }
+  .track-header.h-pde .tag::before { background: var(--amber); }
+  .track-header.h-man .tag { color: var(--coral); }
+  .track-header.h-man .tag::before { background: var(--coral); }
+  .track-header.h-sde .tag { color: var(--lilac); }
+  .track-header.h-sde .tag::before { background: var(--lilac); }
+  .track-header.h-mix .tag { color: var(--gold); }
+  .track-header.h-mix .tag::before { background: var(--gold); }
+
+  .track-header h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(50px, 7.5vw, 108px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+    max-width: 1100px;
+  }
+  .track-header h2 em { font-style: italic; }
+  .track-header.h-diff h2 em { color: var(--moss); }
+  .track-header.h-lie h2 em { color: var(--cobalt); }
+  .track-header.h-pde h2 em { color: var(--amber); }
+  .track-header.h-man h2 em { color: var(--coral); }
+  .track-header.h-sde h2 em { color: var(--lilac); }
+  .track-header.h-mix h2 em { color: var(--gold); }
+
+  .track-header .intro {
+    max-width: 780px;
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 300;
+    color: var(--ink-2);
+  }
+  .track-header .intro strong { color: var(--ink); font-weight: 500; }
+  .track-header .intro em { font-style: italic; }
+
+  /* AI relevance banner */
+  .track-header .ai-link {
+    margin-top: 32px;
+    padding: 18px 24px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    max-width: 780px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .track-header .ai-link .tag-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .track-header.h-diff .ai-link { border-left: 3px solid var(--moss); }
+  .track-header.h-diff .ai-link .tag-text { color: var(--moss); }
+  .track-header.h-lie .ai-link { border-left: 3px solid var(--cobalt); }
+  .track-header.h-lie .ai-link .tag-text { color: var(--cobalt); }
+  .track-header.h-pde .ai-link { border-left: 3px solid var(--amber); }
+  .track-header.h-pde .ai-link .tag-text { color: var(--amber); }
+  .track-header.h-man .ai-link { border-left: 3px solid var(--coral); }
+  .track-header.h-man .ai-link .tag-text { color: var(--coral); }
+  .track-header.h-sde .ai-link { border-left: 3px solid var(--lilac); }
+  .track-header.h-sde .ai-link .tag-text { color: var(--lilac); }
+
+  .track-header .directions {
+    margin-top: 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .track-header .directions .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+  .track-header.h-diff .directions .chip { border-color: var(--moss); color: var(--moss); }
+  .track-header.h-lie .directions .chip { border-color: var(--cobalt); color: var(--cobalt); }
+  .track-header.h-pde .directions .chip { border-color: var(--amber); color: var(--amber); }
+  .track-header.h-man .directions .chip { border-color: var(--coral); color: var(--coral); }
+  .track-header.h-sde .directions .chip { border-color: var(--lilac); color: var(--lilac); }
+  .track-header.h-mix .directions .chip { border-color: var(--gold); color: var(--gold); }
+
+  /* ============ TIER BAND ============ */
+  .tier-band {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .tier-band .tier-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    margin-bottom: 44px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .tier-band .tier-head { grid-template-columns: 1fr; gap: 18px; } }
+
+  .tier-band .tier-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tier-band .tier-label .roman {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .band-diff .tier-label { color: var(--moss); }
+  .band-lie .tier-label { color: var(--cobalt); }
+  .band-pde .tier-label { color: var(--amber); }
+  .band-man .tier-label { color: var(--coral); }
+  .band-sde .tier-label { color: var(--lilac); }
+  .band-mix .tier-label { color: var(--gold); }
+
+  .tier-band h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .tier-band h3 em { font-style: italic; }
+
+  .tier-band .tier-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .tier-band .tier-desc strong { color: var(--ink); font-weight: 600; }
+  .tier-band .tier-desc em { font-style: italic; }
+
+  .tier-band .tier-desc .prereq-line {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule-soft);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .band-diff .prereq-line strong { color: var(--moss); }
+  .band-lie .prereq-line strong { color: var(--cobalt); }
+  .band-pde .prereq-line strong { color: var(--amber); }
+  .band-man .prereq-line strong { color: var(--coral); }
+  .band-sde .prereq-line strong { color: var(--lilac); }
+
+  /* ============ BOOK GRID ============ */
+  .books {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+
+  .book {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 26px 28px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .book:hover {
+    background: var(--paper-3);
+    transform: translate(-3px, -3px);
+  }
+  .band-diff .book:hover { box-shadow: 6px 6px 0 var(--moss); border-color: var(--moss); }
+  .band-lie .book:hover { box-shadow: 6px 6px 0 var(--cobalt); border-color: var(--cobalt); }
+  .band-pde .book:hover { box-shadow: 6px 6px 0 var(--amber); border-color: var(--amber); }
+  .band-man .book:hover { box-shadow: 6px 6px 0 var(--coral); border-color: var(--coral); }
+  .band-sde .book:hover { box-shadow: 6px 6px 0 var(--lilac); border-color: var(--lilac); }
+  .band-mix .book:hover { box-shadow: 6px 6px 0 var(--gold); border-color: var(--gold); }
+
+  .book.span-3 { grid-column: span 3; }
+  .book.span-4 { grid-column: span 4; }
+  .book.span-5 { grid-column: span 5; }
+  .book.span-6 { grid-column: span 6; }
+  .book.span-7 { grid-column: span 7; }
+  .book.span-8 { grid-column: span 8; }
+  .book.span-12 { grid-column: span 12; }
+
+  .book-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.08;
+    position: absolute;
+    top: 16px; right: 22px;
+    pointer-events: none;
+  }
+
+  .book-tags {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .book-tags .primary { font-weight: 600; }
+  .book-tags .secondary { color: var(--muted); }
+  .band-diff .book-tags .primary { color: var(--moss); }
+  .band-lie .book-tags .primary { color: var(--cobalt); }
+  .band-pde .book-tags .primary { color: var(--amber); }
+  .band-man .book-tags .primary { color: var(--coral); }
+  .band-sde .book-tags .primary { color: var(--lilac); }
+  .band-mix .book-tags .primary { color: var(--gold); }
+
+  .book-title {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .book.span-6 .book-title, .book.span-7 .book-title,
+  .book.span-8 .book-title, .book.span-12 .book-title { font-size: 30px; }
+
+  .book-title em { font-style: italic; }
+
+  .book-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .book-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .book-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 300;
+    flex: 1;
+  }
+  .book-desc em { font-style: italic; }
+  .book-desc strong { color: var(--ink); font-weight: 500; }
+
+  .book-why {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    line-height: 1.5;
+  }
+  .band-diff .book-why::before { content: "→ "; color: var(--moss); font-style: normal; font-weight: 500; }
+  .band-lie .book-why::before { content: "→ "; color: var(--cobalt); font-style: normal; font-weight: 500; }
+  .band-pde .book-why::before { content: "→ "; color: var(--amber); font-style: normal; font-weight: 500; }
+  .band-man .book-why::before { content: "→ "; color: var(--coral); font-style: normal; font-weight: 500; }
+  .band-sde .book-why::before { content: "→ "; color: var(--lilac); font-style: normal; font-weight: 500; }
+  .band-mix .book-why::before { content: "→ "; color: var(--gold); font-style: normal; font-weight: 500; }
+
+  .book-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .book-footer .arr { font-size: 16px; }
+
+  /* ============ PULL ============ */
+  .pull {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .pull::before {
+    content: "❝";
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    opacity: 0.15;
+    position: absolute;
+    top: 30px; left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+  }
+  .pull.q-diff::before { color: var(--moss); }
+  .pull.q-lie::before { color: var(--cobalt); }
+  .pull.q-pde::before { color: var(--amber); }
+  .pull.q-man::before { color: var(--coral); }
+  .pull.q-sde::before { color: var(--lilac); }
+  .pull p {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+    color: var(--ink);
+  }
+  .pull p em { font-weight: 500; }
+  .pull.q-diff p em { color: var(--moss); }
+  .pull.q-lie p em { color: var(--cobalt); }
+  .pull.q-pde p em { color: var(--amber); }
+  .pull.q-man p em { color: var(--coral); }
+  .pull.q-sde p em { color: var(--lilac); }
+  .pull .attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ CLOSING MAP ============ */
+  .closing {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .closing .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .closing h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .closing h2 em { font-style: italic; color: var(--gold); }
+
+  .closing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .closing-card {
+    padding: 26px 22px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .closing-card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .closing-card h4 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .closing-card h4 em { font-style: italic; }
+  .closing-card ul {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .closing-card ul li {
+    padding: 6px 0;
+    border-top: 1px dashed var(--rule);
+  }
+  .closing-card ul li:first-child { border-top: none; }
+  .closing-card ul li em { font-style: italic; color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+
+  .closing-card.c1 { border-top: 3px solid var(--coral); }
+  .closing-card.c2 { border-top: 3px solid var(--cobalt); }
+  .closing-card.c3 { border-top: 3px solid var(--amber); }
+  .closing-card.c4 { border-top: 3px solid var(--lilac); }
+
+  @media (max-width: 1100px) { .closing-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px)  { .closing-grid { grid-template-columns: 1fr; } }
+
+  /* ============ FOOTER ============ */
+  footer.final {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 60px;
+  }
+  footer.final .last-word {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  footer.final .last-word em { color: var(--moss); }
+
+  footer.final .notes {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  footer.final .notes h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  footer.final .notes p { margin-bottom: 14px; }
+  footer.final .notes strong { color: var(--ink-2); }
+
+  footer.end {
+    text-align: center;
+    padding: 26px 40px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { padding: 60px 24px 50px; }
+    .why-rows { gap: 10px; }
+    .why-row { grid-template-columns: 1fr; gap: 4px; text-align: left; padding: 14px 16px; }
+    .why-row .arrow { text-align: left; }
+    .track-header { padding: 70px 24px 50px; }
+    .track-header .bignum { font-size: 50vw; top: 10px; }
+    .tier-band { padding: 40px 24px; }
+    .books { grid-template-columns: 1fr; }
+    .book.span-3, .book.span-4, .book.span-5,
+    .book.span-6, .book.span-7, .book.span-8,
+    .book.span-12 { grid-column: span 1; }
+    .closing { padding: 50px 24px; }
+    footer.final { grid-template-columns: 1fr; padding: 50px 24px 30px; gap: 30px; }
+    .track-nav { padding: 12px 24px; gap: 20px; }
+    header.masthead { padding: 14px 24px; font-size: 9px; gap: 10px; }
+    .pull { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div>Vol. V · The Complete Graduate Edition</div>
+  <div>微积分的高阶形态 → AI 研究</div>
+  <div class="mark">The Missing Volume</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kicker">The Missing Volume · 被拆散的微积分</div>
+  <h1>
+    <span class="thin">当微积分</span><br>
+    <em class="moss">换了</em> <em class="cobalt">名字</em><br>
+    <em class="amber">进入</em> AI 研究。
+  </h1>
+  <p class="lede">
+    <strong>这一卷补齐前几卷里被分散的"高阶微积分"。</strong>
+    研究生层面,单纯的微积分不再单独存在——它分化成了
+    <em>微分几何</em>、<em>李群与表示论</em>、<em>偏微分方程与变分法</em>、
+    <em>流形优化</em>、<em>随机分析在 AI 的应用</em>。
+    这些方向,是 2024 年之后 AI 前沿论文真正依赖的数学。
+  </p>
+
+  <div class="callout">
+    <strong>⚠ 说明</strong> —— 这一卷<em>不是补习</em>,是<strong>扩展</strong>。
+    它假设你已经读过前四卷。如果你想研究等变神经网络、几何深度学习、扩散模型、PINN、Neural ODE、物理启发 AI,
+    这一卷是你真正需要的书。
+  </div>
+
+  <div class="why-section">
+    <div class="label">§ 为什么说微积分在前卷"被拆散了"</div>
+    <h3>一个科目,<em>五个名字</em></h3>
+    <div class="why-rows">
+      <div class="why-row">
+        <div class="from">本科"多变量微积分"</div>
+        <div class="arrow">→</div>
+        <div class="to"><em>微分几何</em> · 流形 · 切丛 · Riemann 度量</div>
+      </div>
+      <div class="why-row">
+        <div class="from">本科"向量场旋度散度"</div>
+        <div class="arrow">→</div>
+        <div class="to"><em>李群 · 李代数 · 表示论</em></div>
+      </div>
+      <div class="why-row">
+        <div class="from">本科"偏导 + 积分"</div>
+        <div class="arrow">→</div>
+        <div class="to"><em>偏微分方程 · 变分法 · Sobolev 空间</em></div>
+      </div>
+      <div class="why-row">
+        <div class="from">本科"有约束求极值"</div>
+        <div class="arrow">→</div>
+        <div class="to"><em>流形上的优化</em> · Riemannian 梯度法</div>
+      </div>
+      <div class="why-row">
+        <div class="from">本科"带随机扰动的导数"</div>
+        <div class="arrow">→</div>
+        <div class="to"><em>随机分析</em> · SDE · 扩散生成模型</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="track-nav">
+  <a class="n-diff" href="#track-diff"><span class="dot"></span>微分几何</a>
+  <a class="n-lie" href="#track-lie"><span class="dot"></span>李群 · 表示论</a>
+  <a class="n-pde" href="#track-pde"><span class="dot"></span>PDE · 变分</a>
+  <a class="n-man" href="#track-man"><span class="dot"></span>流形优化</a>
+  <a class="n-sde" href="#track-sde"><span class="dot"></span>随机分析 · 扩散</a>
+  <a class="n-mix" href="#track-mix"><span class="dot"></span>AI 前沿数学</a>
+  <a href="#closing">※ 方向地图</a>
+</nav>
+
+<!-- ============================================ -->
+<!-- TRACK I: 微分几何 -->
+<!-- ============================================ -->
+<section class="track-header h-diff" id="track-diff">
+  <div class="bignum">I</div>
+  <div class="tag">Track I · Differential Geometry</div>
+  <h2>第一卷 · <em>微分几何</em></h2>
+  <div class="intro">
+    <strong>微分几何把微积分搬到"弯曲的空间"上。</strong>流形、切空间、Riemann 度量、曲率 ——
+    这是几何深度学习、信息几何、Wasserstein 梯度流、神经 ODE 的共同语言。
+    曲线、曲面、光滑流形、黎曼流形,逐层展开。
+  </div>
+  <div class="ai-link">
+    <span class="tag-text">→ Where it appears in AI</span>
+    SO(3)-等变 CNN、hyperbolic embeddings、图神经网络的谱理论、信息几何里的 Fisher 度量、
+    最优传输的 Otto 结构、Neural ODE、流形学习、Wasserstein 梯度流 —— 这些现代 AI 方向都建立在本卷之上。
+  </div>
+  <div class="directions">
+    <div class="chip">流形</div>
+    <div class="chip">切丛</div>
+    <div class="chip">微分形式</div>
+    <div class="chip">Stokes 定理</div>
+    <div class="chip">Riemann 度量</div>
+    <div class="chip">曲率</div>
+    <div class="chip">测地线</div>
+  </div>
+</section>
+
+<!-- Tier 1 -->
+<section class="tier-band band-diff">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 1 · Curves & Surfaces</div>
+      <h3>曲线 · <em>曲面</em> · 初识几何</h3>
+    </div>
+    <div class="tier-desc">
+      进入流形之前,先在<strong>二三维空间</strong>里建立几何直觉。高斯曲率、平均曲率、Gauss-Bonnet 定理 —— 这些概念在高维推广时会是熟悉的朋友。
+      <div class="prereq-line"><strong>先修</strong>:本科多变量微积分 + 线代。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://www.amazon.com/Differential-Geometry-Curves-Surfaces-Revised/dp/0486806995" target="_blank" rel="noopener">
+      <div class="book-num">01</div>
+      <div class="book-tags"><span class="primary">★ 经典入门</span><span class="secondary">do Carmo · Dover 新版</span></div>
+      <div class="book-title">Differential Geometry of <em>Curves & Surfaces</em></div>
+      <div class="book-meta">Manfredo P. do Carmo</div>
+      <div class="book-year">1976 / 2016 修订版 · Dover</div>
+      <div class="book-desc">几乎是全世界微分几何课的标准入门书。叙述清晰、例子丰富,从平面曲线一直讲到 Gauss-Bonnet 定理。为后续学习流形理论提供最好的直觉底座。</div>
+      <div class="book-why">几何深度学习里关于"曲率"的所有概念,根都在这里。</div>
+      <div class="book-footer"><span>amazon · Dover</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-11084-0" target="_blank" rel="noopener">
+      <div class="book-num">02</div>
+      <div class="book-tags"><span class="primary">美式入门</span><span class="secondary">Pressley · Springer</span></div>
+      <div class="book-title">Elementary <em>Differential Geometry</em></div>
+      <div class="book-meta">Andrew Pressley · 第 2 版</div>
+      <div class="book-year">2010 · Springer · 474 pages</div>
+      <div class="book-desc">做得比 do Carmo 更现代一些,配图更多,习题有完整答案。适合自学者。末尾进入到 Riemann 曲面、双曲几何,作为后续 John Lee 三部曲的温和过渡。</div>
+      <div class="book-why">如果 do Carmo 觉得老旧,这本是当代替代。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 2 -->
+<section class="tier-band band-diff">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 2 · Smooth Manifolds</div>
+      <h3>光滑<em>流形</em></h3>
+    </div>
+    <div class="tier-desc">
+      真正的现代微分几何从这里开始。流形、切丛、微分形式、Lie 导数 —— 这些是几何深度学习、等变网络、张量场网络的基础语言。
+      <div class="prereq-line"><strong>先修</strong>:Tier 1 + 一般拓扑 + 实分析基础。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/978-1-4419-9982-5" target="_blank" rel="noopener">
+      <div class="book-num">03</div>
+      <div class="book-tags"><span class="primary">★★ 现代标准</span><span class="secondary">John Lee · GTM 218</span></div>
+      <div class="book-title">Introduction to <em>Smooth Manifolds</em></div>
+      <div class="book-meta">John M. Lee · 第 2 版</div>
+      <div class="book-year">2012 · Springer GTM 218 · 708 pages</div>
+      <div class="book-desc">现代微分几何教材的首选。讲法层次清晰,每一个抽象概念前都有具体例子。覆盖光滑结构、切向量、向量丛、子流形、微分形式、de Rham 上同调、Lie 群基础。</div>
+      <div class="book-why">学过 Lee,你能读懂任何关于"流形上 XX"的 AI 论文。</div>
+      <div class="book-footer"><span>springer · GTM 218</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4419-7940-7" target="_blank" rel="noopener">
+      <div class="book-num">04</div>
+      <div class="book-tags"><span class="primary">拓扑基础</span><span class="secondary">Lee 三部曲 · 第 1 本</span></div>
+      <div class="book-title">Introduction to <em>Topological Manifolds</em></div>
+      <div class="book-meta">John M. Lee · 第 2 版</div>
+      <div class="book-year">2011 · Springer GTM 202 · 433 pages</div>
+      <div class="book-desc">Lee 三部曲的第一本。一般拓扑 + 流形拓扑 + 基本群 + 覆盖空间。如果你没学过拓扑,这本是 #03 的先修准备。</div>
+      <div class="book-why">做 topological data analysis 或 persistent homology 也从这起步。</div>
+      <div class="book-footer"><span>springer · GTM 202</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4419-7400-6" target="_blank" rel="noopener">
+      <div class="book-num">05</div>
+      <div class="book-tags"><span class="primary">紧凑替代</span><span class="secondary">Tu · 简洁版</span></div>
+      <div class="book-title">An Introduction to <em>Manifolds</em></div>
+      <div class="book-meta">Loring W. Tu · 第 2 版</div>
+      <div class="book-year">2011 · Springer Universitext · 411 pages</div>
+      <div class="book-desc">比 John Lee 更简洁的一本。省了一些细节,直接切入流形的核心。读完 do Carmo 后,想快速到达"流形"这个抽象层级,Tu 是最高效的选择。</div>
+      <div class="book-why">需要几个月内"补齐流形"这个知识点,就选它。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 3 -->
+<section class="tier-band band-diff">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">I.</span>Tier 3 · Riemannian Geometry</div>
+      <h3>黎曼<em>几何</em></h3>
+    </div>
+    <div class="tier-desc">
+      给流形配上"度量"之后,就有了距离、角度、测地线、曲率——这是<strong>几何深度学习</strong>和 <strong>Riemannian 优化</strong>的直接数学基础。Bronstein 的几何 DL 原书每一页都在引用这一层。
+      <div class="prereq-line"><strong>先修</strong>:Tier 2(John Lee 光滑流形 或 Tu)。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-319-91755-9" target="_blank" rel="noopener">
+      <div class="book-num">06</div>
+      <div class="book-tags"><span class="primary">★ 首选教材</span><span class="secondary">John Lee · GTM 176</span></div>
+      <div class="book-title">Introduction to <em>Riemannian Manifolds</em></div>
+      <div class="book-meta">John M. Lee · 第 2 版</div>
+      <div class="book-year">2018 · Springer GTM 176 · 437 pages</div>
+      <div class="book-desc">Lee 三部曲的顶峰。联络、测地线、指数映射、曲率张量、比较定理 —— 黎曼几何的核心内容。第 2 版扩充并重组,是当代最友好的 Riemann 几何教材。</div>
+      <div class="book-why">信息几何里的"测地线"、超双曲嵌入都在这。</div>
+      <div class="book-footer"><span>springer · GTM 176</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4757-2201-7" target="_blank" rel="noopener">
+      <div class="book-num">07</div>
+      <div class="book-tags"><span class="primary">do Carmo · 经典</span><span class="secondary">GTM 经典续作</span></div>
+      <div class="book-title"><em>Riemannian</em> Geometry</div>
+      <div class="book-meta">Manfredo P. do Carmo</div>
+      <div class="book-year">1992 · Birkhäuser · 300 pages</div>
+      <div class="book-desc">do Carmo 的 Riemann 几何是另一个世界级选择。比 Lee 更紧凑,证明技巧更精到。特别是曲率和比较几何的处理很经典。</div>
+      <div class="book-why">关于"曲率控制形状"这件事,do Carmo 讲得最美。</div>
+      <div class="book-footer"><span>birkhauser</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-319-26654-1" target="_blank" rel="noopener">
+      <div class="book-num">08</div>
+      <div class="book-tags"><span class="primary">研究者向</span><span class="secondary">Petersen</span></div>
+      <div class="book-title"><em>Riemannian</em> Geometry</div>
+      <div class="book-meta">Peter Petersen · 第 3 版</div>
+      <div class="book-year">2016 · Springer GTM 171 · 499 pages</div>
+      <div class="book-desc">比 Lee 更偏现代研究视角。比较几何、Ricci 流动、收敛性 —— Villani 的最优传输里大量用到 Ricci 曲率理论,Petersen 就是通路。</div>
+      <div class="book-why">Wasserstein 几何背后的 Ricci 曲率在这里。</div>
+      <div class="book-footer"><span>springer · GTM 171</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-21298-7" target="_blank" rel="noopener">
+      <div class="book-num">09</div>
+      <div class="book-tags"><span class="primary">应用向</span><span class="secondary">Jost · 数据科学视角</span></div>
+      <div class="book-title">Riemannian Geometry and <em>Geometric Analysis</em></div>
+      <div class="book-meta">Jürgen Jost · 第 7 版</div>
+      <div class="book-year">2017 · Springer Universitext · 697 pages</div>
+      <div class="book-desc">除了标准 Riemann 几何内容,特别覆盖调和映射、Morse 理论、几何变分问题 —— 这些是数据流形学习、谱方法、深度学习损失曲面分析的直接工具。</div>
+      <div class="book-why">神经网络损失曲面 = Morse 理论的应用场景。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-diff">
+  <p>理解了一个<em>流形</em>的曲率,就理解了它上面所有<em>函数</em>的命运。</p>
+  <div class="attr">— Peter Petersen · UCLA</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK II: 李群 + 表示论 -->
+<!-- ============================================ -->
+<section class="track-header h-lie" id="track-lie">
+  <div class="bignum">II</div>
+  <div class="tag">Track II · Lie Groups, Lie Algebras & Representation Theory</div>
+  <h2>第二卷 · <em>李群</em><br>与表示论</h2>
+  <div class="intro">
+    <strong>对称性是深度学习的一等公民。</strong>平移、旋转、置换、规范变换 —— 都是李群。
+    E(3)-Transformer、SE(3) 等变 CNN、群卷积网络、等变 GNN —— 这些现代架构全建立在李群和表示论之上。
+  </div>
+  <div class="ai-link">
+    <span class="tag-text">→ Where it appears in AI</span>
+    SE(3) 等变 Transformer(用于分子、蛋白质)、球面 CNN、E(n)-GNN、张量场网络、
+    AlphaFold 里的 IPA 模块、CLIFFord 几何代数网络、规范等变 CNN —— 几乎整个"几何深度学习"都依赖这一卷。
+  </div>
+  <div class="directions">
+    <div class="chip">矩阵李群</div>
+    <div class="chip">李代数</div>
+    <div class="chip">指数映射</div>
+    <div class="chip">根系与权</div>
+    <div class="chip">酉表示</div>
+    <div class="chip">紧群</div>
+    <div class="chip">半单李代数</div>
+  </div>
+</section>
+
+<section class="tier-band band-lie">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">II.</span>Tier 1 · Matrix Lie Groups</div>
+      <h3>矩阵<em>李群</em>入门</h3>
+    </div>
+    <div class="tier-desc">
+      从"摸得着"的矩阵李群开始,避开抽象流形。Hall 的那本书是最好的桥梁 —— 用线代就能读,但最后达到半单李代数结构理论的高度。
+      <div class="prereq-line"><strong>先修</strong>:扎实的线代 + 基础分析。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/978-3-319-13467-3" target="_blank" rel="noopener">
+      <div class="book-num">10</div>
+      <div class="book-tags"><span class="primary">★★ 最佳入门</span><span class="secondary">Brian Hall · GTM 222</span></div>
+      <div class="book-title">Lie Groups, <em>Lie Algebras</em>, and Representations</div>
+      <div class="book-meta">Brian C. Hall · 第 2 版</div>
+      <div class="book-year">2015 · Springer GTM 222 · 451 pages</div>
+      <div class="book-desc">李群学习的黄金入门。只需要线代基础,不需要预先学流形。从 SU(2)、SU(3) 的具体表示一路建到半单李代数的完整结构理论,包括 Baker–Campbell–Hausdorff 公式、根系、Weyl 群。<strong>等变神经网络研究者人手一本。</strong></div>
+      <div class="book-why">SE(3)-Transformer 论文里的公式,在 Hall 第 4 章就能找到推导。</div>
+      <div class="book-footer"><span>springer · GTM 222</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.amazon.com/Lie-Groups-Physicists-Robert-Gilmore/dp/0486445291" target="_blank" rel="noopener">
+      <div class="book-num">11</div>
+      <div class="book-tags"><span class="primary">物理风格</span><span class="secondary">Gilmore</span></div>
+      <div class="book-title">Lie Groups, Lie Algebras, and <em>Some of Their Applications</em></div>
+      <div class="book-meta">Robert Gilmore</div>
+      <div class="book-year">1974 / 2005 Dover 重印 · 608 pages</div>
+      <div class="book-desc">物理学家视角的经典。讨论李群在 QM、经典力学、相对论、对称性破缺中的应用。对做物理启发 AI 或分子建模的人有独特价值。</div>
+      <div class="book-why">物理 AI 方向读它能建立跨学科的共同语言。</div>
+      <div class="book-footer"><span>dover</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-74334-4" target="_blank" rel="noopener">
+      <div class="book-num">12</div>
+      <div class="book-tags"><span class="primary">Humphreys · 经典</span><span class="secondary">李代数路线</span></div>
+      <div class="book-title">Introduction to <em>Lie Algebras</em> and Representation Theory</div>
+      <div class="book-meta">James E. Humphreys</div>
+      <div class="book-year">1972 / 重印 · Springer GTM 9 · 171 pages</div>
+      <div class="book-desc">薄薄一百多页,李代数结构理论的经典。纯李代数路线(不讲李群),但把 Cartan-Killing 分类讲得最精炼。</div>
+      <div class="book-why">如果 Hall 的书觉得啰嗦,Humphreys 是速成版。</div>
+      <div class="book-footer"><span>springer · GTM 9</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="tier-band band-lie">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">II.</span>Tier 2 · Representation Theory</div>
+      <h3>表示<em>论</em></h3>
+    </div>
+    <div class="tier-desc">
+      表示论是"群如何作用于向量空间"——这恰好是等变神经网络的数学定义。不可约表示、Peter-Weyl 定理、Young 图、特征理论。
+      <div class="prereq-line"><strong>先修</strong>:Hall 的李群书 + 线代成熟度。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/978-1-4612-0979-9" target="_blank" rel="noopener">
+      <div class="book-num">13</div>
+      <div class="book-tags"><span class="primary">★ 必读</span><span class="secondary">Fulton · Harris · GTM 129</span></div>
+      <div class="book-title"><em>Representation Theory</em>: A First Course</div>
+      <div class="book-meta">William Fulton · Joe Harris</div>
+      <div class="book-year">1991 · Springer GTM 129 · 551 pages</div>
+      <div class="book-desc">表示论最受欢迎的入门书。前半部有限群(对置换等变有用),后半部半单李代数 + 经典群的表示。读它会让你看到等变神经网络里 "irrep decomposition"、"Clebsch-Gordan 系数" 这些术语的真实含义。</div>
+      <div class="book-why">等变 GNN 论文里频繁出现的 Clebsch-Gordan,就是这本书第 4 章讲的。</div>
+      <div class="book-footer"><span>springer · GTM 129</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4612-0993-5" target="_blank" rel="noopener">
+      <div class="book-num">14</div>
+      <div class="book-tags"><span class="primary">紧李群深入</span><span class="secondary">Bröcker · tom Dieck</span></div>
+      <div class="book-title">Representations of <em>Compact Lie Groups</em></div>
+      <div class="book-meta">Theodor Bröcker · Tammo tom Dieck</div>
+      <div class="book-year">1985 · Springer GTM 98 · 313 pages</div>
+      <div class="book-desc">紧李群表示论的权威。Peter-Weyl 定理、最高权分类 —— 等变 CNN 的理论证明反复调用这些结果。</div>
+      <div class="book-why">球面 CNN(spherical CNN)的数学骨架。</div>
+      <div class="book-footer"><span>springer · GTM 98</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4612-0877-8" target="_blank" rel="noopener">
+      <div class="book-num">15</div>
+      <div class="book-tags"><span class="primary">对称群专题</span><span class="secondary">Sagan</span></div>
+      <div class="book-title">The <em>Symmetric Group</em>: Representations, Combinatorial Algorithms</div>
+      <div class="book-meta">Bruce E. Sagan · 第 2 版</div>
+      <div class="book-year">2001 · Springer GTM 203 · 238 pages</div>
+      <div class="book-desc">对称群 Sn 的表示论。置换等变 GNN、Young tableau、Specht 模 —— 多体系统和集合数据的深度学习背后都在用。</div>
+      <div class="book-why">Set Transformer、DeepSets 的理论支撑在这里。</div>
+      <div class="book-footer"><span>springer · GTM 203</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-lie">
+  <p>深度学习里的每一个<em>归纳偏置</em>,往往就是某个群的<em>对称性</em>的代数表达。</p>
+  <div class="attr">— Michael Bronstein · Oxford · Geometric Deep Learning</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK III: PDE · 变分 -->
+<!-- ============================================ -->
+<section class="track-header h-pde" id="track-pde">
+  <div class="bignum">III</div>
+  <div class="tag">Track III · PDE · Calculus of Variations · Optimal Control</div>
+  <h2>第三卷 · <em>PDE</em> · <em>变分</em><br>与最优控制</h2>
+  <div class="intro">
+    <strong>AI 与 PDE 的融合,是 2023 年之后最强的研究浪潮之一。</strong>PINN 直接用神经网络拟合 PDE 解;
+    扩散模型的 reverse-time SDE 对应一个 Fokker-Planck 方程;RL 的 HJB 方程直接来自最优控制;
+    Neural ODE 本质上是 ODE 逆问题 —— 这一卷是这场浪潮的数学基础。
+  </div>
+  <div class="ai-link">
+    <span class="tag-text">→ Where it appears in AI</span>
+    PINN (Physics-Informed Neural Networks)、Neural Operators (FNO、DeepONet)、
+    扩散模型的 Fokker-Planck 分析、Neural ODE / Neural CDE、Hamilton-Jacobi 求解、
+    连续时间 RL 的 HJB 方程、Pontryagin 最大值原理、生成模型的变分视角。
+  </div>
+  <div class="directions">
+    <div class="chip">偏微分方程</div>
+    <div class="chip">Sobolev 空间</div>
+    <div class="chip">变分法</div>
+    <div class="chip">Fokker-Planck</div>
+    <div class="chip">HJB 方程</div>
+    <div class="chip">Pontryagin 原理</div>
+  </div>
+</section>
+
+<!-- Tier 1 -->
+<section class="tier-band band-pde">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 1 · PDE Foundations</div>
+      <h3>PDE <em>基础</em></h3>
+    </div>
+    <div class="tier-desc">
+      本科 PDE 课讲的是解方程的技巧;<strong>研究生 PDE</strong>讲的是方程背后的理论 —— 存在性、正则性、能量方法、弱解。
+      <div class="prereq-line"><strong>先修</strong>:实分析(Rudin 或 Folland) + 泛函分析基础(Brezis)。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://bookstore.ams.org/gsm-19-r" target="_blank" rel="noopener">
+      <div class="book-num">16</div>
+      <div class="book-tags"><span class="primary">★★ PDE 圣经</span><span class="secondary">Evans · AMS GSM 19</span></div>
+      <div class="book-title">Partial <em>Differential Equations</em></div>
+      <div class="book-meta">Lawrence C. Evans · 第 2 版</div>
+      <div class="book-year">2010 · AMS Graduate Studies 19 · 749 pages</div>
+      <div class="book-desc">研究生 PDE 的事实标准。涵盖经典理论(热、波、Laplace)、一阶非线性方程、Sobolev 空间、弱解理论、变分法、二阶线性方程、哈密顿-雅可比、守恒律。<strong>做 PINN、Neural Operator、生成模型理论的人必读。</strong></div>
+      <div class="book-why">扩散模型的 Fokker-Planck 方程分析,打开 Evans 第 2 章就找到。</div>
+      <div class="book-footer"><span>bookstore.ams.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.wiley.com/en-us/Partial+Differential+Equations%3A+An+Introduction%2C+2nd+Edition-p-9780470054567" target="_blank" rel="noopener">
+      <div class="book-num">17</div>
+      <div class="book-tags"><span class="primary">本科到研究生过渡</span><span class="secondary">Strauss</span></div>
+      <div class="book-title">Partial Differential Equations: <em>An Introduction</em></div>
+      <div class="book-meta">Walter A. Strauss · 第 2 版</div>
+      <div class="book-year">2008 · Wiley · 464 pages</div>
+      <div class="book-desc">比 Evans 友好,不需要那么多泛函分析。如果直接读 Evans 吃力,先过 Strauss 一遍。物理直觉特别好。</div>
+      <div class="book-why">建立"PDE 在物理中代表什么"的直觉。</div>
+      <div class="book-footer"><span>wiley</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-96379-7" target="_blank" rel="noopener">
+      <div class="book-num">18</div>
+      <div class="book-tags"><span class="primary">椭圆 PDE 经典</span><span class="secondary">Gilbarg & Trudinger</span></div>
+      <div class="book-title">Elliptic Partial Differential Equations of <em>Second Order</em></div>
+      <div class="book-meta">David Gilbarg · Neil S. Trudinger</div>
+      <div class="book-year">2001 · Springer · 517 pages</div>
+      <div class="book-desc">椭圆型 PDE 的权威。Schauder 估计、De Giorgi-Nash-Moser 理论。神经网络架构收敛性的高级证明里会用到。</div>
+      <div class="book-why">椭圆理论是扩散过程稳态分析的工具。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 2 -->
+<section class="tier-band band-pde">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 2 · Calculus of Variations</div>
+      <h3>变分<em>法</em></h3>
+    </div>
+    <div class="tier-desc">
+      "从无穷多函数里找最优那一个" —— 变分法是所有生成模型(GAN、VAE、扩散模型)的原理。Euler-Lagrange、直接法、Γ-收敛。
+      <div class="prereq-line"><strong>先修</strong>:PDE 基础 + 测度论。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-1-4757-2063-1" target="_blank" rel="noopener">
+      <div class="book-num">19</div>
+      <div class="book-tags"><span class="primary">经典入门</span><span class="secondary">Giusti</span></div>
+      <div class="book-title">Direct Methods in the <em>Calculus of Variations</em></div>
+      <div class="book-meta">Enrico Giusti</div>
+      <div class="book-year">2003 · World Scientific · 403 pages</div>
+      <div class="book-desc">变分法的"直接法"权威教材。下半连续性、强制性、Sobolev 嵌入 —— 生成模型里"最小化某个泛函"的存在性都基于此。</div>
+      <div class="book-why">VAE 变分下界的严格数学处理源于这里。</div>
+      <div class="book-footer"><span>world scientific</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-0-8176-8144-3" target="_blank" rel="noopener">
+      <div class="book-num">20</div>
+      <div class="book-tags"><span class="primary">Dacorogna · 完整</span><span class="secondary">应用数学</span></div>
+      <div class="book-title">Introduction to the <em>Calculus of Variations</em></div>
+      <div class="book-meta">Bernard Dacorogna · 第 3 版</div>
+      <div class="book-year">2015 · Imperial College Press · 340 pages</div>
+      <div class="book-desc">变分法最现代的入门。从经典 Euler-Lagrange 一直到凸变分问题和 Γ-收敛。大量真实问题的例子。</div>
+      <div class="book-why">图像处理、形状优化 AI 里的变分模型背后的数学。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://link.springer.com/book/10.1007/b97427" target="_blank" rel="noopener">
+      <div class="book-num">21</div>
+      <div class="book-tags"><span class="primary">Γ-收敛权威</span><span class="secondary">Dal Maso</span></div>
+      <div class="book-title">An Introduction to <em>Γ-Convergence</em></div>
+      <div class="book-meta">Gianni Dal Maso</div>
+      <div class="book-year">1993 · Birkhäuser · 340 pages</div>
+      <div class="book-desc">Γ-收敛是分析"一系列变分问题极限"的核心工具。现在被用来证明神经网络宽度趋近无穷时的极限行为(mean-field 极限)。</div>
+      <div class="book-why">宽神经网络的 mean-field 分析用 Γ-收敛。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- Tier 3 -->
+<section class="tier-band band-pde">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">III.</span>Tier 3 · Optimal Control</div>
+      <h3>最优<em>控制</em>理论</h3>
+    </div>
+    <div class="tier-desc">
+      连续时间 RL、Neural ODE 训练、最优策略 —— 所有这些问题本质上是最优控制。Pontryagin 最大值原理和 Hamilton-Jacobi-Bellman 方程是这一层的两大支柱。
+      <div class="prereq-line"><strong>先修</strong>:ODE + 基础泛函分析。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://press.princeton.edu/books/hardcover/9780691151878/calculus-of-variations-and-optimal-control-theory" target="_blank" rel="noopener">
+      <div class="book-num">22</div>
+      <div class="book-tags"><span class="primary">★ 现代入门</span><span class="secondary">Liberzon · Princeton</span></div>
+      <div class="book-title">Calculus of Variations and <em>Optimal Control Theory</em></div>
+      <div class="book-meta">Daniel Liberzon</div>
+      <div class="book-year">2012 · Princeton · 254 pages</div>
+      <div class="book-desc">为工程师和 CS 博士写的最优控制书。从变分法起步,一路讲到 Pontryagin 原理和 HJB 方程。证明严格但可读。</div>
+      <div class="book-why">RL 里的 Bellman 方程,就是 HJB 方程的离散化。</div>
+      <div class="book-footer"><span>princeton</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.athenasc.com/dpbook.html" target="_blank" rel="noopener">
+      <div class="book-num">23</div>
+      <div class="book-tags"><span class="primary">Bertsekas · DP</span><span class="secondary">RL 理论基础</span></div>
+      <div class="book-title">Dynamic Programming and <em>Optimal Control</em> (2 vols)</div>
+      <div class="book-meta">Dimitri P. Bertsekas · 第 4 版</div>
+      <div class="book-year">2017 · Athena Scientific</div>
+      <div class="book-desc">动态规划与最优控制的百科。Sutton-Barto 的 RL 圣经在理论层面大量引用 Bertsekas。想做 RL 理论研究,这本绕不开。</div>
+      <div class="book-why">DQN、actor-critic 的收敛证明都引用 Bertsekas。</div>
+      <div class="book-footer"><span>athenasc.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://web.stanford.edu/class/ee363/" target="_blank" rel="noopener">
+      <div class="book-num">24</div>
+      <div class="book-tags"><span class="primary">应用向 · Kirk</span><span class="secondary">Dover</span></div>
+      <div class="book-title">Optimal <em>Control Theory</em>: An Introduction</div>
+      <div class="book-meta">Donald E. Kirk</div>
+      <div class="book-year">1970 / 2004 Dover 重印 · 464 pages</div>
+      <div class="book-desc">工程向的最优控制经典。LQR、Pontryagin 原理在 2D/3D 动态系统中的详细应用。对学习机器人控制和 Model-based RL 有用。</div>
+      <div class="book-why">机器人学习(Robot Learning)方向必备。</div>
+      <div class="book-footer"><span>stanford.edu</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-pde">
+  <p>Neural ODE 看似是一种新想法,实际上是把<em>最优控制</em>的一百年历史<em>接入</em>了神经网络。</p>
+  <div class="attr">— Ricky T. Q. Chen · Neural ODE author</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK IV: 流形上的优化 -->
+<!-- ============================================ -->
+<section class="track-header h-man" id="track-man">
+  <div class="bignum">IV</div>
+  <div class="tag">Track IV · Optimization on Manifolds</div>
+  <h2>第四卷 · <em>流形</em>上的<br>优化</h2>
+  <div class="intro">
+    <strong>当参数空间不是欧氏空间,梯度下降必须搬到流形上。</strong>
+    正交约束、低秩约束、旋转群上的优化 —— 这些都需要<em>Riemannian 梯度</em>、<em>retraction</em>、
+    <em>vector transport</em>。这是现代深度学习里一个独立且快速成长的分支。
+  </div>
+  <div class="ai-link">
+    <span class="tag-text">→ Where it appears in AI</span>
+    低秩矩阵补全、正交权重约束(训练稳定性)、旋转不变特征学习、
+    Grassmann 流形上的多任务学习、Stiefel 流形优化、LoRA 和 OFT 等 PEFT 方法的理论基础、
+    双曲空间嵌入、SO(3) 上的姿态估计。
+  </div>
+  <div class="directions">
+    <div class="chip">Retraction</div>
+    <div class="chip">Vector transport</div>
+    <div class="chip">Stiefel/Grassmann</div>
+    <div class="chip">测地凸性</div>
+    <div class="chip">Riemannian SGD</div>
+    <div class="chip">PyManopt</div>
+  </div>
+</section>
+
+<section class="tier-band band-man">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">IV.</span>Core Texts · 唯一一门学科</div>
+      <h3>流形<em>优化</em>的核心书</h3>
+    </div>
+    <div class="tier-desc">
+      这门学科相对年轻,经典书不多但都很权威。两本核心教材 + 两本参考,基本覆盖整个方向。
+      <div class="prereq-line"><strong>先修</strong>:微分几何 Tier 2(光滑流形) + 凸优化基础。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://press.princeton.edu/books/hardcover/9780691132983/optimization-algorithms-on-matrix-manifolds" target="_blank" rel="noopener">
+      <div class="book-num">25</div>
+      <div class="book-tags"><span class="primary">★★ 奠基之作</span><span class="secondary">Absil · Mahony · Sepulchre · 免费在线</span></div>
+      <div class="book-title">Optimization Algorithms on <em>Matrix Manifolds</em></div>
+      <div class="book-meta">P.-A. Absil · Robert Mahony · Rodolphe Sepulchre</div>
+      <div class="book-year">2008 · Princeton · 240 pages · 免费 PDF</div>
+      <div class="book-desc">定义了"流形优化"这门学科。Retraction(退却)、vector transport、Stiefel 和 Grassmann 流形上的梯度法、共轭梯度、牛顿法。每一个现代 Riemannian 优化算法的祖先都在这本书里。Princeton 提供免费完整在线版。</div>
+      <div class="book-why">正交神经网络训练、LoRA 理论分析都从这本书出发。</div>
+      <div class="book-footer"><span>press.princeton.edu/absil</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://www.nicolasboumal.net/book/" target="_blank" rel="noopener">
+      <div class="book-num">26</div>
+      <div class="book-tags"><span class="primary">★★ 现代教材</span><span class="secondary">Boumal · Cambridge · 免费 PDF</span></div>
+      <div class="book-title">An Introduction to <em>Optimization on Smooth Manifolds</em></div>
+      <div class="book-meta">Nicolas Boumal</div>
+      <div class="book-year">2023 · Cambridge · 408 pages · 免费预印版</div>
+      <div class="book-desc">Absil 之后 15 年的现代教材。无先修几何基础的读者也能学 —— 它把必要的微分几何和 Riemannian 几何嵌入书中。覆盖测地凸性、Riemannian SGD、大规模问题。配套 EPFL MATH-512 录像 + Manopt/PyManopt 工具包。</div>
+      <div class="book-why">想做流形优化的新人 —— 直接从 Boumal 起步。</div>
+      <div class="book-footer"><span>nicolasboumal.net/book</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-030-73074-8" target="_blank" rel="noopener">
+      <div class="book-num">27</div>
+      <div class="book-tags"><span class="primary">测地凸优化</span><span class="secondary">Sra · Bacák</span></div>
+      <div class="book-title">An Invitation to <em>Geodesic Convex Optimization</em></div>
+      <div class="book-meta">Suvrit Sra · Miroslav Bacák</div>
+      <div class="book-year">2023 · Springer Briefs</div>
+      <div class="book-desc">测地凸优化 —— 在非欧空间里推广凸性。流形上的分布鲁棒、Hadamard 空间、metric 优化。是流形优化与 ML 连接的新前沿。</div>
+      <div class="book-why">双曲空间嵌入的训练算法基础。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.nowpublishers.com/article/Details/OPT-050" target="_blank" rel="noopener">
+      <div class="book-num">28</div>
+      <div class="book-tags"><span class="primary">综述参考</span><span class="secondary">Foundations and Trends</span></div>
+      <div class="book-title">Riemannian <em>Optimization</em>: A Survey</div>
+      <div class="book-meta">Reshad Hosseini · Suvrit Sra</div>
+      <div class="book-year">2020 · Foundations and Trends in Optimization</div>
+      <div class="book-desc">流形优化在机器学习里最近十年进展的综述。涵盖非凸 Riemannian 随机方法、分布式情形、正则化。</div>
+      <div class="book-why">跟踪最新算法复杂度结果的起点。</div>
+      <div class="book-footer"><span>nowpublishers</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-man">
+  <p>很多看似"非凸"的 ML 问题,换到一个合适的<em>流形</em>上就变成了凸的。</p>
+  <div class="attr">— Suvrit Sra · MIT · TU München</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK V: 随机分析 + AI -->
+<!-- ============================================ -->
+<section class="track-header h-sde" id="track-sde">
+  <div class="bignum">V</div>
+  <div class="tag">Track V · Stochastic Analysis for AI & Diffusion Models</div>
+  <h2>第五卷 · <em>随机分析</em><br>在 AI 的应用</h2>
+  <div class="intro">
+    <strong>扩散模型、score matching、flow matching —— 整个当代生成式 AI 的数学核心都是随机分析。</strong>
+    前卷里提到了经典的 Øksendal、Karatzas-Shreve,但它们离 AI 应用还有距离。这里的书是<em>专门为 AI 研究者写</em>,或者<em>直接写应用</em>的新书。
+  </div>
+  <div class="ai-link">
+    <span class="tag-text">→ Where it appears in AI</span>
+    Denoising Diffusion(DDPM)、Score-based Generative Models (SGM)、Flow Matching、
+    连续归一化流、Bayesian Deep Learning 里的 Langevin 采样、MCMC 的数学分析、
+    Kalman/粒子滤波器、Gaussian Process 的时空扩展。
+  </div>
+  <div class="directions">
+    <div class="chip">Itô 积分</div>
+    <div class="chip">Fokker-Planck</div>
+    <div class="chip">Score matching</div>
+    <div class="chip">Langevin 动力学</div>
+    <div class="chip">Flow matching</div>
+    <div class="chip">粒子滤波</div>
+  </div>
+</section>
+
+<section class="tier-band band-sde">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">V.</span>Tier 1 · SDE for Practitioners</div>
+      <h3>SDE <em>实战版</em></h3>
+    </div>
+    <div class="tier-desc">
+      比 Øksendal 轻一些、比工程书严谨一些。这一层是为数据科学和 AI 研究者专门写的 SDE 书。
+      <div class="prereq-line"><strong>先修</strong>:概率论(测度论版本) + ODE。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://www.cambridge.org/core/books/applied-stochastic-differential-equations/6D2A4D49B29C4A93B1BD0F2D54F7C4F0" target="_blank" rel="noopener">
+      <div class="book-num">29</div>
+      <div class="book-tags"><span class="primary">★★ 为 ML 写的 SDE</span><span class="secondary">Särkkä · Solin · Cambridge IMS 10</span></div>
+      <div class="book-title">Applied <em>Stochastic Differential Equations</em></div>
+      <div class="book-meta">Simo Särkkä · Arno Solin</div>
+      <div class="book-year">2019 · Cambridge IMS 10 · 327 pages</div>
+      <div class="book-desc">专门为应用数学家和 ML 研究者写的 SDE 教材。Itô 计算、SDE 数值解、Runge-Kutta SDE、滤波平滑、参数估计、ML 应用。<strong>扩散模型研究者手头的第一本 SDE 书。</strong></div>
+      <div class="book-why">DDPM 论文里的 SDE 公式都能在这本找到对应推导。</div>
+      <div class="book-footer"><span>cambridge</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://www.cambridge.org/core/books/bayesian-filtering-and-smoothing/C3F91285C7F5B35E00F9B4E0D2E1CDC4" target="_blank" rel="noopener">
+      <div class="book-num">30</div>
+      <div class="book-tags"><span class="primary">滤波平滑</span><span class="secondary">Särkkä · 免费 PDF</span></div>
+      <div class="book-title">Bayesian <em>Filtering and Smoothing</em></div>
+      <div class="book-meta">Simo Särkkä · 第 2 版</div>
+      <div class="book-year">2023 · Cambridge · 作者主页免费</div>
+      <div class="book-desc">Särkkä 的姊妹书。Kalman、扩展 Kalman、无迹 Kalman、粒子滤波、RTS smoother。做序列 AI、SLAM、状态空间模型的必读。</div>
+      <div class="book-why">Bayesian RL、贝叶斯神经网络里的序列推断基础。</div>
+      <div class="book-footer"><span>cambridge · 免费</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-662-12616-5" target="_blank" rel="noopener">
+      <div class="book-num">31</div>
+      <div class="book-tags"><span class="primary">数值 SDE</span><span class="secondary">Kloeden · Platen</span></div>
+      <div class="book-title">Numerical Solution of <em>Stochastic Differential Equations</em></div>
+      <div class="book-meta">Peter E. Kloeden · Eckhard Platen</div>
+      <div class="book-year">1992 · Springer · 636 pages</div>
+      <div class="book-desc">SDE 数值算法的圣经。Euler-Maruyama、Milstein、随机 Runge-Kutta —— 扩散模型里的采样算法直接来自这里。</div>
+      <div class="book-why">DDIM、DPM-Solver 这些采样器的理论根源。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="tier-band band-sde">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">V.</span>Tier 2 · Fokker-Planck & Langevin</div>
+      <h3>Fokker-Planck <em>&</em> Langevin</h3>
+    </div>
+    <div class="tier-desc">
+      扩散模型 = 前向 SDE + 逆向 SDE + Fokker-Planck 方程的配对。MCMC、Langevin 采样、score matching 背后的理论都在这一层。
+      <div class="prereq-line"><strong>先修</strong>:测度论概率 + PDE 基础。</div>
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-642-05411-2" target="_blank" rel="noopener">
+      <div class="book-num">32</div>
+      <div class="book-tags"><span class="primary">★ 经典</span><span class="secondary">Risken · FPE</span></div>
+      <div class="book-title">The <em>Fokker-Planck Equation</em></div>
+      <div class="book-meta">Hannes Risken</div>
+      <div class="book-year">1996 · Springer · 472 pages</div>
+      <div class="book-desc">Fokker-Planck 方程的标准参考。方法、扰动展开、数值解。扩散模型里的 reverse-time SDE 如何推导?这本书给了完整解答。</div>
+      <div class="book-why">Song & Ermon 的 score-based SDE 论文的直接引用源。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-3-319-00227-9" target="_blank" rel="noopener">
+      <div class="book-num">33</div>
+      <div class="book-tags"><span class="primary">现代视角</span><span class="secondary">Pavliotis</span></div>
+      <div class="book-title">Stochastic Processes and <em>Applications</em></div>
+      <div class="book-meta">Grigorios A. Pavliotis</div>
+      <div class="book-year">2014 · Springer · 339 pages</div>
+      <div class="book-desc">随机过程 + FPE + Langevin 动力学的现代融合。对扩散模型的数学基础讲得极清楚。从扩散、Brownian 运动一路推到 Gibbs 分布与熵。</div>
+      <div class="book-why">Langevin MCMC、SGLD 训练的数学背景。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://arxiv.org/abs/2410.02989" target="_blank" rel="noopener">
+      <div class="book-num">34</div>
+      <div class="book-tags"><span class="primary">★ 2024 最新 · 直接讲扩散模型</span><span class="secondary">arXiv · 综述专书</span></div>
+      <div class="book-title">An <em>Introduction to Flow Matching</em> and Diffusion Models</div>
+      <div class="book-meta">Peter Holderrieth · Ezra Erives 等 · MIT 6.S184 讲义</div>
+      <div class="book-year">2024 · arXiv · 持续更新</div>
+      <div class="book-desc">MIT 2024 年专门的扩散模型课程讲义,已扩展成专书。完整覆盖 diffusion、score-based、flow matching 的数学基础和训练算法,从 SDE、PDE 到最优传输。<strong>是目前最好的扩散模型数学教材。</strong></div>
+      <div class="book-why">2024 年以后做生成式 AI 研究的人必备。</div>
+      <div class="book-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="pull q-sde">
+  <p>扩散模型之美,在于它把<em>加噪声</em>变成了一个<em>可以精确反演</em>的随机过程。</p>
+  <div class="attr">— Yang Song · OpenAI · Score-based SDE</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK VI: 跨界 AI 数学 -->
+<!-- ============================================ -->
+<section class="track-header h-mix" id="track-mix">
+  <div class="bignum">VI</div>
+  <div class="tag">Track VI · Frontier Math for AI</div>
+  <h2>第六卷 · <em>跨界</em> AI<br>数学前沿</h2>
+  <div class="intro">
+    <strong>几本综合性的"AI 数学前沿"专书,</strong>用本卷 I-V 的所有工具,直接进入 AI 研究前线。
+    这些书都是 2020 年之后出版的新书。
+  </div>
+  <div class="directions">
+    <div class="chip">几何 DL</div>
+    <div class="chip">等变 NN</div>
+    <div class="chip">PINN</div>
+    <div class="chip">信息几何</div>
+    <div class="chip">Neural ODE</div>
+  </div>
+</section>
+
+<section class="tier-band band-mix">
+  <div class="tier-head">
+    <div>
+      <div class="tier-label"><span class="roman">VI.</span>Integrated Frontier</div>
+      <h3>融合 · <em>综合</em>前线</h3>
+    </div>
+    <div class="tier-desc">
+      每一本都是单一方向的"当代标杆",都建立在前卷多个主题的基础上。
+    </div>
+  </div>
+  <div class="books">
+    <a class="book span-12" href="https://geometricdeeplearning.com/" target="_blank" rel="noopener">
+      <div class="book-num">35</div>
+      <div class="book-tags"><span class="primary">★★ 几何深度学习圣经</span><span class="secondary">免费 Proto-book</span></div>
+      <div class="book-title"><em>Geometric</em> Deep Learning: Grids, Groups, Graphs, Geodesics, Gauges</div>
+      <div class="book-meta">Michael Bronstein · Joan Bruna · Taco Cohen · Petar Veličković</div>
+      <div class="book-year">2021 · 免费 Proto-book · 160+ pages</div>
+      <div class="book-desc">用对称性和群论重新组织整个深度学习。证明 CNN、GNN、Transformer 其实是同一个几何框架的不同特例。<strong>读它需要本卷几乎所有工具:微分几何、李群、表示论。</strong></div>
+      <div class="book-why">可能是 2020 年代最重要的 AI 理论专书。</div>
+      <div class="book-footer"><span>geometricdeeplearning.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://link.springer.com/book/10.1007/978-4-431-55978-8" target="_blank" rel="noopener">
+      <div class="book-num">36</div>
+      <div class="book-tags"><span class="primary">信息几何权威</span><span class="secondary">Amari · Springer</span></div>
+      <div class="book-title">Information <em>Geometry</em> and Its Applications</div>
+      <div class="book-meta">Shun-ichi Amari</div>
+      <div class="book-year">2016 · Springer · 374 pages</div>
+      <div class="book-desc">Amari 是信息几何创始人。Fisher 信息矩阵、自然梯度、指数族的几何结构。Natural gradient 的真正来源,比 Adam 深得多的优化思想。</div>
+      <div class="book-why">Natural policy gradient、Fisher information regularization。</div>
+      <div class="book-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://press.princeton.edu/books/hardcover/9780691175669/methods-of-information-geometry" target="_blank" rel="noopener">
+      <div class="book-num">37</div>
+      <div class="book-tags"><span class="primary">Amari · Nagaoka</span><span class="secondary">更深</span></div>
+      <div class="book-title">Methods of <em>Information Geometry</em></div>
+      <div class="book-meta">Shun-ichi Amari · Hiroshi Nagaoka</div>
+      <div class="book-year">2000 · AMS · 206 pages</div>
+      <div class="book-desc">信息几何的另一本权威。双重仿射联络、α-divergence、投影定理。比 #36 数学更紧,但覆盖更深。</div>
+      <div class="book-why">KL 散度的几何解释从这里最清楚。</div>
+      <div class="book-footer"><span>ams</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-12" href="https://arxiv.org/abs/2106.10165" target="_blank" rel="noopener">
+      <div class="book-num">38</div>
+      <div class="book-tags"><span class="primary">★ 物理视角</span><span class="secondary">Roberts · Yaida · Hanin</span></div>
+      <div class="book-title">The Principles of <em>Deep Learning Theory</em></div>
+      <div class="book-meta">Daniel A. Roberts · Sho Yaida · Boris Hanin</div>
+      <div class="book-year">2022 · Cambridge · 472 pages · arXiv 免费</div>
+      <div class="book-desc">从重整化群、有效场论(量子场论)的视角构建深度学习理论。Criticality、相变、无限宽极限。这本书把物理和 AI 的数学融合推到前所未有的深度。</div>
+      <div class="book-why">NTK、feature learning 等理论的统一视角。</div>
+      <div class="book-footer"><span>arxiv.org/abs/2106.10165</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://arxiv.org/abs/2201.00217" target="_blank" rel="noopener">
+      <div class="book-num">39</div>
+      <div class="book-tags"><span class="primary">PINN 综述专书</span><span class="secondary">arXiv 持续更新</span></div>
+      <div class="book-title">Scientific Machine Learning Through <em>Physics-Informed Neural Networks</em></div>
+      <div class="book-meta">Salvatore Cuomo 等 · 综述专书</div>
+      <div class="book-year">2022 / 持续更新 · arXiv</div>
+      <div class="book-desc">PINN 领域最完整的综述之一。涵盖 PINN 的数学基础、收敛性分析、多种架构变体、真实 PDE 应用案例。适合想系统进入这个方向的人。</div>
+      <div class="book-why">科学 AI / SciML 方向的综合入口。</div>
+      <div class="book-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="book span-6" href="https://arxiv.org/abs/2108.08481" target="_blank" rel="noopener">
+      <div class="book-num">40</div>
+      <div class="book-tags"><span class="primary">Neural ODE 综述</span><span class="secondary">arXiv</span></div>
+      <div class="book-title">Neural <em>Differential Equations</em></div>
+      <div class="book-meta">Patrick Kidger · PhD Thesis</div>
+      <div class="book-year">2021 · Oxford · 231 pages</div>
+      <div class="book-desc">Kidger 的牛津博士论文。Neural ODE、Neural CDE、Neural SDE 的完整理论 + 实现。他也是 diffrax 库的作者 —— 理论与代码一体。</div>
+      <div class="book-why">Neural ODE 方向最权威的单一文献。</div>
+      <div class="book-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 方向聚焦 -->
+<!-- ============================================ -->
+<section class="closing" id="closing">
+  <div class="label">§ Direction Map · 按研究方向的书单</div>
+  <h2>五个 AI <em>前沿方向</em> 的专题路径</h2>
+  <div class="closing-grid">
+    <div class="closing-card c1">
+      <div class="tag">Direction A · 几何 DL</div>
+      <h4>等变神经网络 · <em>SE(3) · GNN</em></h4>
+      <ul>
+        <li>John Lee · Smooth Manifolds<em>#03 · 流形基础</em></li>
+        <li>Hall · Lie Groups<em>#10 · 李群必读</em></li>
+        <li>Fulton & Harris · Rep Theory<em>#13 · 表示论</em></li>
+        <li>Bröcker & tom Dieck<em>#14 · 紧李群深入</em></li>
+        <li>Bronstein et al. · GDL<em>#35 · 统一框架</em></li>
+      </ul>
+    </div>
+    <div class="closing-card c2">
+      <div class="tag">Direction B · 生成模型</div>
+      <h4>扩散 · 流匹配 · <em>SDE 生成</em></h4>
+      <ul>
+        <li>Särkkä · Solin · Applied SDE<em>#29 · SDE 核心</em></li>
+        <li>Risken · Fokker-Planck<em>#32 · 反向扩散</em></li>
+        <li>Pavliotis · Stoch Processes<em>#33 · Langevin</em></li>
+        <li>Flow Matching & Diffusion<em>#34 · 最新专书</em></li>
+        <li>Villani · Optimal Transport<em>(卷 IV #25)</em></li>
+      </ul>
+    </div>
+    <div class="closing-card c3">
+      <div class="tag">Direction C · 科学 AI</div>
+      <h4>PINN · Neural ODE · <em>SciML</em></h4>
+      <ul>
+        <li>Evans · PDE<em>#16 · PDE 基础</em></li>
+        <li>Giusti · Direct Methods<em>#19 · 变分法</em></li>
+        <li>Liberzon · Optimal Control<em>#22 · 控制论</em></li>
+        <li>Kidger · Neural DE<em>#40 · NODE 综述</em></li>
+        <li>Cuomo et al. · PINN<em>#39 · 方向综述</em></li>
+      </ul>
+    </div>
+    <div class="closing-card c4">
+      <div class="tag">Direction D · 流形学习</div>
+      <h4>Riemannian 优化 · <em>低秩 · LoRA</em></h4>
+      <ul>
+        <li>do Carmo · Riemannian Geo<em>#07 · 几何基础</em></li>
+        <li>Absil et al. · Matrix Manifolds<em>#25 · 流形优化奠基</em></li>
+        <li>Boumal · Smooth Manifolds<em>#26 · 现代教材</em></li>
+        <li>Sra & Bacák · Geodesic Convex<em>#27 · 新前沿</em></li>
+        <li>Amari · Info Geometry<em>#36 · Natural grad</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<footer class="final">
+  <div class="last-word">
+    微积分没有消失 ——<br>
+    它只是变成了<em>几何</em>、<em>李群</em>、<em>PDE</em>、<em>流形</em>、<em>随机分析</em>;<br>
+    而 AI 研究,就发生在这些分支交汇的地方。
+  </div>
+  <div class="notes">
+    <h5>§ 本卷阅读建议</h5>
+    <p><strong>不要按顺序读。</strong>这一卷不同于前几卷,主线之间相对独立。根据自己的 AI 研究方向,打开末尾的"方向地图"选对应路径。</p>
+    <p><strong>每一条路径 5 本,已经够一年的主攻量。</strong>加上 Vol. IV 的相应基础书,两年能达到独立研究水平。</p>
+    <p><strong>强烈推荐 Vol. V 同时配合最新论文读。</strong>这里面大半的书是为了让你能读懂 2023-2026 年的前沿论文。拿一篇 arXiv 论文,遇到看不懂的词回来翻书。</p>
+    <p><strong>到了这一卷,选方向比读书更重要。</strong>前面四卷是基础,这一卷是选择。选对方向,然后深入。</p>
+  </div>
+</footer>
+
+<footer class="end">
+  微分几何 · 李群 · PDE · 流形优化 · 随机分析 · — · The Missing Volume —
+</footer>
+
+</div>
+</body>
+</html>

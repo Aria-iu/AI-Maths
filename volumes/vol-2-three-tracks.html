@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三部曲 → AI · 学习路径全书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --ink-soft: #2a2722;
+    --paper: #f3ede2;
+    --paper-2: #ebe3d4;
+    --paper-3: #e0d5c0;
+
+    --rust: #b8391a;       /* 线性代数 */
+    --teal: #2c5f5d;       /* 微积分 */
+    --ochre: #b8860b;      /* 概率统计 */
+    --ink-accent: #0f0e0c; /* 融合 */
+
+    --muted: #6b6359;
+    --rule: #2a2722;
+    --rule-soft: rgba(42,39,34,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(184,57,26,0.05), transparent 50%),
+      radial-gradient(ellipse at 80% 40%, rgba(44,95,93,0.06), transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(184,134,11,0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.05, 0 0 0 0 0.05, 0 0 0 0 0.05, 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap { position: relative; z-index: 2; }
+
+  /* ============ MASTHEAD ============ */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  header.masthead .vol { color: var(--muted); }
+  header.masthead .date { color: var(--muted); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 80px 40px 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+  }
+  .hero .kicker .sw { display: inline-flex; gap: 6px; }
+  .hero .kicker .sw span {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .hero .kicker .sw .s1 { background: var(--rust); }
+  .hero .kicker .sw .s2 { background: var(--teal); }
+  .hero .kicker .sw .s3 { background: var(--ochre); }
+
+  .hero h1 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 8.5vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 40px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero h1 .c-rust  { color: var(--rust); }
+  .hero h1 .c-teal  { color: var(--teal); }
+  .hero h1 .c-ochre { color: var(--ochre); }
+  .hero h1 .arrow {
+    display: inline-block;
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 300;
+    transform: translateY(-0.08em);
+    margin: 0 0.1em;
+    opacity: 0.5;
+  }
+
+  .hero .lede {
+    max-width: 640px;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 300;
+    margin-left: auto;
+    margin-right: 60px;
+  }
+  .hero .lede em { font-style: italic; }
+  .hero .lede .c-rust  { color: var(--rust); font-style: italic; }
+  .hero .lede .c-teal  { color: var(--teal); font-style: italic; }
+  .hero .lede .c-ochre { color: var(--ochre); font-style: italic; }
+
+  .hero .meta {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero .meta > div .label { color: var(--muted); display: block; margin-bottom: 6px; }
+  .hero .meta > div .val { color: var(--ink); font-size: 14px; letter-spacing: 0.05em; }
+
+  /* ============ TRACK OVERVIEW ============ */
+  .tracks-overview {
+    padding: 80px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .tracks-overview .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .tracks-overview h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+    line-height: 1.05;
+  }
+  .tracks-overview h2 em { font-style: italic; }
+
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .track-card {
+    padding: 36px 32px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .track-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+  }
+  .track-card.t-lin::before { background: var(--rust); }
+  .track-card.t-cal::before { background: var(--teal); }
+  .track-card.t-pro::before { background: var(--ochre); }
+
+  .track-card .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.15;
+    position: absolute;
+    top: 20px; right: 24px;
+  }
+  .track-card h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .track-card h3 em { font-style: italic; }
+  .track-card.t-lin h3 em { color: var(--rust); }
+  .track-card.t-cal h3 em { color: var(--teal); }
+  .track-card.t-pro h3 em { color: var(--ochre); }
+
+  .track-card .en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .track-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .track-card .role {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--rule);
+  }
+  .track-card.t-lin .role { color: var(--rust); }
+  .track-card.t-cal .role { color: var(--teal); }
+  .track-card.t-pro .role { color: var(--ochre); }
+
+  /* ============ STAGES NAV ============ */
+  .stages-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 40px;
+    display: flex;
+    gap: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .stages-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stages-nav a:hover { color: var(--ink); }
+  .stages-nav a .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block;
+  }
+  .stages-nav a.nav-lin .dot { background: var(--rust); }
+  .stages-nav a.nav-cal .dot { background: var(--teal); }
+  .stages-nav a.nav-pro .dot { background: var(--ochre); }
+  .stages-nav a.nav-mix .dot { background: var(--ink); }
+  .stages-nav .sep {
+    width: 1px; height: 16px; background: var(--rule-soft);
+  }
+
+  /* ============ TRACK HEADER (big band) ============ */
+  .track-head {
+    padding: 100px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .track-head .back-num {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22vw;
+    line-height: 1;
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+  }
+  .track-head .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .track-head .tag::before {
+    content: ""; width: 36px; height: 1px;
+  }
+  .track-head.h-lin .tag { color: var(--rust); }
+  .track-head.h-lin .tag::before { background: var(--rust); }
+  .track-head.h-cal .tag { color: var(--teal); }
+  .track-head.h-cal .tag::before { background: var(--teal); }
+  .track-head.h-pro .tag { color: var(--ochre); }
+  .track-head.h-pro .tag::before { background: var(--ochre); }
+  .track-head.h-mix .tag { color: var(--ink); }
+  .track-head.h-mix .tag::before { background: var(--ink); }
+
+  .track-head h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+    max-width: 1000px;
+  }
+  .track-head h2 em { font-style: italic; }
+  .track-head.h-lin h2 em { color: var(--rust); }
+  .track-head.h-cal h2 em { color: var(--teal); }
+  .track-head.h-pro h2 em { color: var(--ochre); }
+
+  .track-head .intro {
+    max-width: 700px;
+    font-size: 19px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .track-head .intro strong { font-weight: 600; }
+
+  /* ============ STAGE SECTION ============ */
+  .stage {
+    padding: 60px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .stage.end { border-bottom: 1px solid var(--rule); }
+
+  .stage-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    margin-bottom: 50px;
+    align-items: start;
+    padding-bottom: 36px;
+    border-bottom: 1px dashed var(--rule-soft);
+  }
+
+  .stage-head .chapter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .stage.s-lin .chapter { color: var(--rust); }
+  .stage.s-cal .chapter { color: var(--teal); }
+  .stage.s-pro .chapter { color: var(--ochre); }
+  .stage.s-mix .chapter { color: var(--ink); }
+
+  .stage-head h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: clamp(34px, 4.5vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .stage-head h3 em { font-style: italic; }
+  .stage.s-lin h3 em { color: var(--rust); }
+  .stage.s-cal h3 em { color: var(--teal); }
+  .stage.s-pro h3 em { color: var(--ochre); }
+  .stage.s-mix h3 em { color: var(--ink); }
+
+  .stage-head .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stage-head .description {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .stage-head .description strong { font-weight: 600; }
+  .stage.s-lin .description strong { color: var(--rust); }
+  .stage.s-cal .description strong { color: var(--teal); }
+  .stage.s-pro .description strong { color: var(--ochre); }
+  .stage-head .description em { font-style: italic; }
+
+  .stage-head .description .concepts {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--rule-soft);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .stage-head .description .concepts .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    margin: 2px 4px 2px 0;
+    color: var(--ink);
+    font-size: 11px;
+  }
+
+  /* ============ RESOURCE GRID ============ */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .resource {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 26px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .resource:hover {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translate(-3px, -3px);
+  }
+  .stage.s-lin .resource:hover { box-shadow: 6px 6px 0 var(--rust); }
+  .stage.s-cal .resource:hover { box-shadow: 6px 6px 0 var(--teal); }
+  .stage.s-pro .resource:hover { box-shadow: 6px 6px 0 var(--ochre); }
+  .stage.s-mix .resource:hover { box-shadow: 6px 6px 0 var(--ink-soft); }
+
+  .resource:hover .res-type,
+  .resource:hover .res-meta,
+  .resource:hover .res-desc { color: var(--paper); opacity: 0.85; }
+  .stage.s-lin .resource:hover .res-type { color: #ff8660; }
+  .stage.s-cal .resource:hover .res-type { color: #7ac9c5; }
+  .stage.s-pro .resource:hover .res-type { color: #e8c970; }
+  .stage.s-mix .resource:hover .res-type { color: #d6c6a8; }
+
+  .resource.span-3 { grid-column: span 3; }
+  .resource.span-4 { grid-column: span 4; }
+  .resource.span-5 { grid-column: span 5; }
+  .resource.span-6 { grid-column: span 6; }
+  .resource.span-7 { grid-column: span 7; }
+  .resource.span-8 { grid-column: span 8; }
+  .resource.span-12 { grid-column: span 12; }
+
+  .res-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stage.s-lin .res-type { color: var(--rust); }
+  .stage.s-cal .res-type { color: var(--teal); }
+  .stage.s-pro .res-type { color: var(--ochre); }
+  .stage.s-mix .res-type { color: var(--ink); }
+
+  .res-title {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .resource.span-6 .res-title,
+  .resource.span-7 .res-title,
+  .resource.span-8 .res-title,
+  .resource.span-12 .res-title { font-size: 32px; }
+
+  .res-title em { font-style: italic; }
+
+  .res-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .res-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 300;
+    flex: 1;
+  }
+  .res-desc em { font-style: italic; }
+
+  .res-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .resource:hover .res-footer { border-top-color: rgba(255,255,255,0.15); }
+  .res-footer .arr { font-size: 16px; }
+
+  /* ============ QUOTE BLOCK ============ */
+  .pull-quote {
+    padding: 110px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .pull-quote::before {
+    content: "❝";
+    font-family: 'Fraunces', serif;
+    font-size: 160px;
+    opacity: 0.12;
+    position: absolute;
+    top: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+  }
+  .pull-quote.q-lin::before { color: var(--rust); }
+  .pull-quote.q-cal::before { color: var(--teal); }
+  .pull-quote.q-pro::before { color: var(--ochre); }
+
+  .pull-quote p {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(26px, 3.5vw, 42px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .pull-quote p em { font-weight: 500; }
+  .pull-quote.q-lin p em { color: var(--rust); }
+  .pull-quote.q-cal p em { color: var(--teal); }
+  .pull-quote.q-pro p em { color: var(--ochre); }
+
+  .pull-quote .attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ TRACK DIVIDER ============ */
+  .divider {
+    padding: 0 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .divider .bar {
+    height: 1px; background: var(--rule);
+    display: flex; align-items: center;
+    position: relative;
+  }
+  .divider .bar span {
+    background: var(--paper);
+    padding: 0 16px;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline-wrap {
+    padding: 100px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid var(--rule);
+  }
+  .timeline-wrap .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .timeline-wrap h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 64px);
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+  .timeline-wrap h3 em { font-style: italic; }
+
+  .tri-timeline {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    margin-bottom: 24px;
+    align-items: start;
+  }
+  .tri-timeline .row-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    padding-top: 6px;
+  }
+  .tri-timeline.r-lin .row-label { color: var(--rust); }
+  .tri-timeline.r-cal .row-label { color: var(--teal); }
+  .tri-timeline.r-pro .row-label { color: var(--ochre); }
+  .tri-timeline.r-mix .row-label { color: var(--ink); font-weight: 500; }
+
+  .tri-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .tri-mix .tri-steps { grid-template-columns: 1fr; }
+
+  .tri-step {
+    padding: 18px 20px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule-soft);
+    border-left-width: 3px;
+    position: relative;
+  }
+  .tri-timeline.r-lin .tri-step { border-left-color: var(--rust); }
+  .tri-timeline.r-cal .tri-step { border-left-color: var(--teal); }
+  .tri-timeline.r-pro .tri-step { border-left-color: var(--ochre); }
+  .tri-timeline.r-mix .tri-step { border-left-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+  .tri-step .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .tri-step h5 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .tri-step .t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer.colophon {
+    padding: 80px 40px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    font-size: 14px;
+    line-height: 1.65;
+    border-top: 1px solid var(--rule);
+  }
+  footer.colophon .tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    max-width: 440px;
+  }
+  footer.colophon .tagline em { color: var(--rust); }
+  footer.colophon h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  footer.colophon .col-lin h5 { color: var(--rust); }
+  footer.colophon .col-cal h5 { color: var(--teal); }
+  footer.colophon .col-pro h5 { color: var(--ochre); }
+  footer.colophon p { color: var(--muted); font-weight: 300; font-size: 13px; }
+
+  footer.final-rule {
+    text-align: center;
+    padding: 30px 40px 60px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { padding: 50px 24px 40px; }
+    .hero .lede { margin-right: 0; margin-left: 0; }
+    .hero .meta { grid-template-columns: repeat(2, 1fr); }
+    .tracks-overview { padding: 50px 24px; }
+    .tracks-grid { grid-template-columns: 1fr; gap: 20px; }
+    .track-head { padding: 60px 24px 36px; }
+    .track-head .back-num { font-size: 40vw; }
+    .stage { padding: 36px 24px 56px; }
+    .stage-head { grid-template-columns: 1fr; gap: 20px; }
+    .resources { grid-template-columns: 1fr; }
+    .resource.span-3, .resource.span-4, .resource.span-5,
+    .resource.span-6, .resource.span-7, .resource.span-8,
+    .resource.span-12 { grid-column: span 1; }
+    .tri-timeline { grid-template-columns: 1fr; gap: 12px; }
+    .tri-steps { grid-template-columns: 1fr; }
+    footer.colophon { grid-template-columns: 1fr; padding: 50px 24px 30px; }
+    .stages-nav { padding: 12px 24px; gap: 18px; }
+    header.masthead { padding: 14px 24px; font-size: 10px; }
+    .pull-quote { padding: 70px 24px; }
+  }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2,0.8,0.2,1); }
+  .reveal.on { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="vol">Vol. II · 扩展版</div>
+  <div class="issue">数学三部曲 — 线性代数 · 微积分 · 概率</div>
+  <div class="date">Est. 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kicker">
+    <span class="sw"><span class="s1"></span><span class="s2"></span><span class="s3"></span></span>
+    A Reading List · 三条路径,一个终点
+  </div>
+  <h1>
+    <em><span class="c-rust">矩阵</span></em>,<br>
+    <em><span class="c-teal">变化</span></em>, <span class="arrow">与</span><br>
+    <em><span class="c-ochre">不确定</span></em> ——
+  </h1>
+  <p class="lede">
+    现代 AI 建立在三个数学支柱之上:<span class="c-rust">线性代数</span>让机器学会"表示",
+    <span class="c-teal">微积分</span>让它学会"优化",<span class="c-ochre">概率</span>让它
+    学会"推断"。这份指南为每一条路径都规划了从直觉到前沿的四步进阶,最后再用一章把三条路汇成一张地图。
+  </p>
+  <div class="meta">
+    <div><span class="label">学科</span><span class="val">3 条主线</span></div>
+    <div><span class="label">阶段</span><span class="val">4 × 3 + 1</span></div>
+    <div><span class="label">书籍</span><span class="val">30+ 本</span></div>
+    <div><span class="label">课程视频</span><span class="val">20+ 套</span></div>
+    <div><span class="label">预计周期</span><span class="val">9 – 24 月</span></div>
+  </div>
+</section>
+
+<!-- TRACKS OVERVIEW -->
+<section class="tracks-overview">
+  <div class="section-label">§ 序 · 三条主线</div>
+  <h2>三门<em>语言</em>,共同描述<em>一个</em>世界。</h2>
+  <div class="tracks-grid">
+    <div class="track-card t-lin">
+      <div class="num">I</div>
+      <h3>线性<em>代数</em></h3>
+      <div class="en">Linear Algebra · The Geometry of Data</div>
+      <p>向量、矩阵、空间、变换。AI 里的"数据"——图像、文本、embedding——本质上都是向量。
+      而训练一个模型,是在某个高维空间里不停地旋转、投影、分解。</p>
+      <div class="role">让机器学会 · <strong>表示</strong></div>
+    </div>
+    <div class="track-card t-cal">
+      <div class="num">II</div>
+      <h3>微<em>积分</em></h3>
+      <div class="en">Calculus · The Language of Change</div>
+      <p>极限、导数、梯度、链式法则。反向传播是链式法则的大规模自动化。每一次神经网络的参数更新,
+      都是一次"沿着梯度向下"的微积分运算。</p>
+      <div class="role">让机器学会 · <strong>优化</strong></div>
+    </div>
+    <div class="track-card t-pro">
+      <div class="num">III</div>
+      <h3>概率<em>统计</em></h3>
+      <div class="en">Probability · The Calculus of Uncertainty</div>
+      <p>分布、贝叶斯、期望、熵。现代 ML 的本质是"从数据里估计一个分布",
+      从朴素贝叶斯到扩散模型,每一步都是对不确定性的建模。</p>
+      <div class="role">让机器学会 · <strong>推断</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE NAV -->
+<nav class="stages-nav">
+  <a class="nav-lin" href="#track-lin"><span class="dot"></span>线性代数</a>
+  <span class="sep"></span>
+  <a class="nav-cal" href="#track-cal"><span class="dot"></span>微积分</a>
+  <span class="sep"></span>
+  <a class="nav-pro" href="#track-pro"><span class="dot"></span>概率统计</a>
+  <span class="sep"></span>
+  <a class="nav-mix" href="#track-mix"><span class="dot"></span>融合 · AI 前沿</a>
+  <span class="sep"></span>
+  <a href="#timeline">※ 时间线</a>
+</nav>
+
+<!-- ============================================ -->
+<!-- TRACK I: LINEAR ALGEBRA -->
+<!-- ============================================ -->
+<section class="track-head h-lin" id="track-lin">
+  <div class="back-num">I</div>
+  <div class="tag">Track I · Linear Algebra</div>
+  <h2>第一条路 · <em>矩阵之上的世界</em></h2>
+  <div class="intro">
+    <strong>线性代数是 AI 的第一语言。</strong>神经网络的每一层都是一次矩阵乘法,
+    embedding 是向量,注意力机制是矩阵运算。先从几何直觉建起,再到系统理论,
+    最后接入机器学习的视角。
+  </div>
+</section>
+
+<!-- stage: lin 1 -->
+<section class="stage s-lin">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 1 · 建立直觉</div>
+      <h3>先把矩阵,<em>看见</em></h3>
+      <div class="sub">Visual First · Geometry Before Algebra</div>
+    </div>
+    <div class="description">
+      <strong>不要一上来就推公式。</strong>线性代数的美在它是 <em>几何</em> —— 向量是箭头,
+      矩阵是空间的变换。用视觉化资源建立直觉,后面所有学习都会事半功倍。
+      <div class="concepts">
+        <span class="tag">向量</span>
+        <span class="tag">线性变换</span>
+        <span class="tag">行列式</span>
+        <span class="tag">特征值 · 特征向量</span>
+        <span class="tag">基变换</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-7" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 视觉化课程</span><span>★ 起点</span></div>
+      <div class="res-title"><em>Essence of</em> Linear Algebra</div>
+      <div class="res-meta">3Blue1Brown · Grant Sanderson · 15 集</div>
+      <div class="res-desc">入门黄金标准。用动画把向量、线性变换、行列式、特征值讲得前所未有地清楚。先看它,再学任何教材,等于换了一个脑子。</div>
+      <div class="res-footer"><span>youtube.com/3blue1brown</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-5" href="https://www.khanacademy.org/math/linear-algebra" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 基础</span><span>配合练习</span></div>
+      <div class="res-title">Khan Academy<br>Linear Algebra</div>
+      <div class="res-meta">Salman Khan · 免费 · 含练习</div>
+      <div class="res-desc">3B1B 管"懂",可汗管"会做题"。两者互补。高中数学生疏的从这里起步最稳。</div>
+      <div class="res-footer"><span>khanacademy.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://immersivemath.com/ila/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 交互式</span><span>免费</span></div>
+      <div class="res-title"><em>Immersive</em> Linear Algebra</div>
+      <div class="res-meta">Ström, Åström, Akenine-Möller · 网页版</div>
+      <div class="res-desc">所有图示都能拖动交互的线代教材 —— 拖一下向量,矩阵立刻变。3B1B 的文字版伙伴。</div>
+      <div class="res-footer"><span>immersivemath.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://hefferon.net/linearalgebra/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 入门教材</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Linear Algebra</em> · Hefferon</div>
+      <div class="res-meta">Jim Hefferon · 开源 · 完整习题答案</div>
+      <div class="res-desc">免费线代入门教材里最好的一本。叙述清晰,证明严谨但不吓人,习题答案全公开。</div>
+      <div class="res-footer"><span>hefferon.net</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: lin 2 -->
+<section class="stage s-lin">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 2 · 系统学习</div>
+      <h3>打牢<em>地基</em></h3>
+      <div class="sub">Core Theory · Proofs · Applications</div>
+    </div>
+    <div class="description">
+      <strong>直觉有了,下一步是系统学习。</strong>目标:能独立推导、能解决实际问题、遇到新定理时知道为什么成立。
+      <div class="concepts">
+        <span class="tag">向量空间</span>
+        <span class="tag">正交</span>
+        <span class="tag">SVD</span>
+        <span class="tag">矩阵分解</span>
+        <span class="tag">最小二乘</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-6" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · MIT</span><span>★ 经典</span></div>
+      <div class="res-title">MIT <em>18.06</em><br>Linear Algebra</div>
+      <div class="res-meta">Gilbert Strang · OCW · 免费全套</div>
+      <div class="res-desc">Strang 是线代教学的传奇,这门课可能是全世界最好的大学线代课。视频、讲义、习题、考试全免费。</div>
+      <div class="res-footer"><span>ocw.mit.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://math.mit.edu/~gs/linearalgebra/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 教材</span><span>配合 18.06</span></div>
+      <div class="res-title">Introduction to<br><em>Linear Algebra</em></div>
+      <div class="res-meta">Gilbert Strang · 第 6 版</div>
+      <div class="res-desc">和 18.06 一一对应。像一位老教授坐在你对面讲课。</div>
+      <div class="res-footer"><span>math.mit.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://linear.axler.net/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 进阶</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Linear Algebra Done Right</em></div>
+      <div class="res-meta">Sheldon Axler · 第 4 版 · Springer</div>
+      <div class="res-desc">用"不靠行列式"的路径重写线代。对想要数学成熟度的人,读完会豁然开朗。</div>
+      <div class="res-footer"><span>linear.axler.net</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 交互教材</span><span>免费</span></div>
+      <div class="res-title">Interactive<br>Linear Algebra</div>
+      <div class="res-meta">Dan Margalit, Joseph Rabinoff · Georgia Tech</div>
+      <div class="res-desc">GT 的开源交互教材。每个概念都配可拖动的可视化。</div>
+      <div class="res-footer"><span>textbooks.math.gatech.edu</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: lin 3 -->
+<section class="stage s-lin">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 3 · 面向机器学习</div>
+      <h3>线性代数 × <em>数据</em></h3>
+      <div class="sub">Linear Algebra for ML</div>
+    </div>
+    <div class="description">
+      <strong>这是最关键的衔接阶段。</strong>纯数学和 AI 之间隔着"为什么 SVD 能做推荐系统"、
+      "为什么 PCA 是特征值问题"这样的桥梁问题。
+      <div class="concepts">
+        <span class="tag">PCA</span>
+        <span class="tag">最小二乘回归</span>
+        <span class="tag">核方法</span>
+        <span class="tag">低秩近似</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-12" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 核心课程 · MIT</span><span>LINEAR ALGEBRA × DEEP LEARNING</span></div>
+      <div class="res-title">MIT <em>18.065</em> · Matrix Methods in Data Analysis, Signal Processing, and ML</div>
+      <div class="res-meta">Gilbert Strang · Spring 2018 · 36 Lectures · 免费</div>
+      <div class="res-desc">如果只能选一门课,就这个。四大主题:线性代数 / 概率统计 / 优化 / 深度学习。讲 SVD、PCA、反向传播、神经网络 —— 每一个都先从矩阵视角讲清楚。</div>
+      <div class="res-footer"><span>ocw.mit.edu/18-065</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://github.com/fastai/numerical-linear-algebra" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · 实战</span><span>fast.ai · 免费</span></div>
+      <div class="res-title">Computational<br><em>Linear Algebra</em></div>
+      <div class="res-meta">Rachel Thomas · fast.ai · Jupyter</div>
+      <div class="res-desc">完全实战路线 —— 所有概念都用 Python 实现。从随机 SVD 讲到 PageRank。</div>
+      <div class="res-footer"><span>github.com/fastai</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.amazon.com/Linear-Algebra-Optimization-Machine-Learning/dp/3030403432" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 研究生级</span><span>Springer</span></div>
+      <div class="res-title"><em>Linear Algebra and Optimization</em> for ML</div>
+      <div class="res-meta">Charu C. Aggarwal · 2020</div>
+      <div class="res-desc">以 ML 问题驱动的线代 + 优化教材。讲推荐系统、谱聚类、核方法。</div>
+      <div class="res-footer"><span>springer.com</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: lin 4 -->
+<section class="stage s-lin end">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 4 · 进阶方向</div>
+      <h3>矩阵微积分 <em>与</em> 数值</h3>
+      <div class="sub">Matrix Calculus · Numerical LA</div>
+    </div>
+    <div class="description">
+      <strong>训练大模型的世界。</strong>对矩阵求导、矩阵指数、随机化算法 ——
+      这些才是实际写训练代码时真正用到的技术。
+      <div class="concepts">
+        <span class="tag">矩阵微积分</span>
+        <span class="tag">自动微分</span>
+        <span class="tag">随机化 SVD</span>
+        <span class="tag">Krylov 方法</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-8" href="https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · MIT IAP</span><span>★ 稀缺</span></div>
+      <div class="res-title">Matrix Calculus for <em>ML and Beyond</em></div>
+      <div class="res-meta">Alan Edelman, Steven G. Johnson · MIT 18.S096 · 2023</div>
+      <div class="res-desc">专门讲"对矩阵求导"—— 这个在 18.01 和 18.02 里都没教,但每写一行神经网络代码都要用到。</div>
+      <div class="res-footer"><span>ocw.mit.edu/18.S096</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://arxiv.org/abs/1802.01528" target="_blank" rel="noopener">
+      <div class="res-type"><span>论文 · 教程</span><span>免费</span></div>
+      <div class="res-title">The Matrix <em>Calculus</em> You Need for Deep Learning</div>
+      <div class="res-meta">Parr, Howard · arXiv</div>
+      <div class="res-desc">深度学习所需的矩阵微积分,一个短教程搞定,很友好。</div>
+      <div class="res-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://math.mit.edu/~gs/learningfromdata/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 教材</span><span>配合 18.065</span></div>
+      <div class="res-title"><em>Linear Algebra</em><br>and Learning from Data</div>
+      <div class="res-meta">Gilbert Strang · 2019</div>
+      <div class="res-desc">Strang 为 18.065 写的教材 —— 把线代、概率、优化、深度学习缝到一本书里。</div>
+      <div class="res-footer"><span>math.mit.edu/~gs</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://web.stanford.edu/~boyd/vmls/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 应用向</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Vectors, Matrices</em> and Least Squares</div>
+      <div class="res-meta">Boyd & Vandenberghe · Cambridge · 2018</div>
+      <div class="res-desc">Stanford Boyd 为工程师写的应用线代。语言简洁,例子全是真实数据科学问题。</div>
+      <div class="res-footer"><span>stanford.edu/~boyd/vmls</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- pull quote -->
+<section class="pull-quote q-lin">
+  <p>线性代数不是一门关于<em>数字</em>的学科,它是一门关于<em>空间</em>、关于<em>变换</em>的学科。</p>
+  <div class="attr">— Grant Sanderson · 3Blue1Brown</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK II: CALCULUS -->
+<!-- ============================================ -->
+<section class="track-head h-cal" id="track-cal">
+  <div class="back-num">II</div>
+  <div class="tag">Track II · Calculus</div>
+  <h2>第二条路 · <em>变化的语言</em></h2>
+  <div class="intro">
+    <strong>微积分是 AI 学习的动力机。</strong>没有导数就没有梯度下降,没有链式法则就没有反向传播,没有泰勒展开就没有牛顿法。
+    从单变量的直觉到多变量的梯度,再到矩阵微积分与自动微分。
+  </div>
+</section>
+
+<!-- stage: cal 1 -->
+<section class="stage s-cal">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 1 · 建立直觉</div>
+      <h3>重新<em>发现</em>微积分</h3>
+      <div class="sub">Visual First · Rediscover Calculus</div>
+    </div>
+    <div class="description">
+      <strong>先从直觉开始。</strong>很多人高中学过微积分但不知道它在讲什么。
+      目标是让你感到"微积分的公式像是你自己发现的",而不是背出来的。
+      <div class="concepts">
+        <span class="tag">极限</span>
+        <span class="tag">导数</span>
+        <span class="tag">积分</span>
+        <span class="tag">基本定理</span>
+        <span class="tag">泰勒级数</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-7" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 视觉化课程</span><span>★ 起点</span></div>
+      <div class="res-title"><em>Essence of</em> Calculus</div>
+      <div class="res-meta">3Blue1Brown · Grant Sanderson · 12 集</div>
+      <div class="res-desc">和 Essence of Linear Algebra 是姐妹篇。用圆的面积一路推出微积分基本定理 —— 看完你会明白,微积分是被人类"发现"的,不是"发明"的。</div>
+      <div class="res-footer"><span>youtube.com/3blue1brown</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-5" href="https://www.khanacademy.org/math/calculus-1" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 基础</span><span>配合习题</span></div>
+      <div class="res-title">Khan Academy<br><em>Calculus</em> I–II</div>
+      <div class="res-meta">Salman Khan · 免费 · 含练习</div>
+      <div class="res-desc">最系统的免费入门。从极限一路讲到级数,每一节都配可交互的习题系统。</div>
+      <div class="res-footer"><span>khanacademy.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 入门教材</span><span>免费 · 含 PDF</span></div>
+      <div class="res-title"><em>Calculus</em> · OpenStax</div>
+      <div class="res-meta">Strang, Herman et al. · Volumes 1–3</div>
+      <div class="res-desc">OpenStax 免费教材三卷本。单变量、多变量、级数 &amp; 微分方程,每一卷都有完整习题、答案和在线版。</div>
+      <div class="res-footer"><span>openstax.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.amazon.com/dp/1541644468" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 大众科普</span><span>读物</span></div>
+      <div class="res-title"><em>Infinite</em> Powers</div>
+      <div class="res-meta">Steven Strogatz · 2019</div>
+      <div class="res-desc">微积分的历史与思想之美。读它是为了获得"为什么要学微积分"的答案 —— 会让后面的学习有内在动力。</div>
+      <div class="res-footer"><span>bookstore</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: cal 2 -->
+<section class="stage s-cal">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 2 · 系统学习</div>
+      <h3>单变量 → <em>多变量</em></h3>
+      <div class="sub">Single → Multi-Variable Calculus</div>
+    </div>
+    <div class="description">
+      <strong>机器学习只关心多变量。</strong>真实模型的参数都是成千上万维的。
+      从梯度、Jacobian、Hessian 开始,是跨进 ML 数学的第一道门。
+      <div class="concepts">
+        <span class="tag">偏导数</span>
+        <span class="tag">梯度</span>
+        <span class="tag">Jacobian</span>
+        <span class="tag">Hessian</span>
+        <span class="tag">拉格朗日乘数</span>
+        <span class="tag">多重积分</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-6" href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · MIT</span><span>单变量</span></div>
+      <div class="res-title">MIT <em>18.01</em><br>Single Variable Calculus</div>
+      <div class="res-meta">MIT OCW · 完整视频 + 讲义 + 习题</div>
+      <div class="res-desc">MIT 经典的单变量课。如果觉得 Khan 太浅,直接跳到这里开始。</div>
+      <div class="res-footer"><span>ocw.mit.edu/18.01</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 课程 · MIT</span><span>多变量 · 核心</span></div>
+      <div class="res-title">MIT <em>18.02</em><br>Multivariable Calculus</div>
+      <div class="res-meta">Denis Auroux · MIT OCW</div>
+      <div class="res-desc">机器学习之前必过的一关。梯度、方向导数、拉格朗日乘数 —— 每一个概念都直接对应后续 ML 里的工具。</div>
+      <div class="res-footer"><span>ocw.mit.edu/18.02</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 教材</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Calculus</em> · Strang</div>
+      <div class="res-meta">Gilbert Strang · 第 3 版 · MIT Press</div>
+      <div class="res-desc">Strang 写的微积分教材,单+多变量一本到底。跟他的线代一样,叙述亲切。</div>
+      <div class="res-footer"><span>ocw.mit.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.amazon.com/Calculus-Michael-Spivak/dp/0914098918" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 严格路线</span><span>经典</span></div>
+      <div class="res-title"><em>Calculus</em> · Spivak</div>
+      <div class="res-meta">Michael Spivak · 第 4 版</div>
+      <div class="res-desc">如果你想"真的"懂微积分,Spivak 是公认最好的入门书。严格、优雅、挑战人。</div>
+      <div class="res-footer"><span>amazon</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://tutorial.math.lamar.edu/" target="_blank" rel="noopener">
+      <div class="res-type"><span>网站 · 笔记库</span><span>免费</span></div>
+      <div class="res-title">Paul's Online<br><em>Math Notes</em></div>
+      <div class="res-meta">Paul Dawkins · Lamar University</div>
+      <div class="res-desc">自学微积分最好用的速查笔记。任何具体知识点卡住,打开搜一下都能找到干净的讲解。</div>
+      <div class="res-footer"><span>tutorial.math.lamar.edu</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: cal 3 -->
+<section class="stage s-cal">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 3 · 面向机器学习</div>
+      <h3>梯度,<em>链式法则</em>,反向传播</h3>
+      <div class="sub">Calculus for ML · Gradients & Backprop</div>
+    </div>
+    <div class="description">
+      <strong>从数学到神经网络的关键一跳。</strong>神经网络的训练 = 用链式法则计算梯度 + 用梯度下降更新参数。
+      这一阶段专门讲清楚这条链。
+      <div class="concepts">
+        <span class="tag">梯度下降</span>
+        <span class="tag">链式法则</span>
+        <span class="tag">反向传播</span>
+        <span class="tag">自动微分</span>
+        <span class="tag">凸性</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-6" href="https://www.coursera.org/learn/multivariate-calculus-machine-learning" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · 专项</span><span>★ 入门友好</span></div>
+      <div class="res-title">Mathematics for ML:<br><em>Multivariate Calculus</em></div>
+      <div class="res-meta">Imperial College London · Coursera</div>
+      <div class="res-desc">从"斜率"一直讲到神经网络里的梯度,5 周课。比 MIT 18.02 轻松,但专门面向 ML。</div>
+      <div class="res-footer"><span>coursera.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 链式法则</span><span>★ 必看</span></div>
+      <div class="res-title"><em>Neural Networks</em><br>by 3Blue1Brown</div>
+      <div class="res-meta">Grant Sanderson · 神经网络系列</div>
+      <div class="res-desc">其中的反向传播三集,是解释链式法则如何变成神经网络训练过程的最好材料。</div>
+      <div class="res-footer"><span>3blue1brown.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.deeplearningbook.org/contents/numerical.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 章节</span><span>免费在线</span></div>
+      <div class="res-title">Deep Learning Book<br>Ch. <em>4 & 6</em></div>
+      <div class="res-meta">Goodfellow, Bengio, Courville</div>
+      <div class="res-desc">Chapter 4 讲数值计算,Chapter 6 讲反向传播。读这两章等于省半本书的时间。</div>
+      <div class="res-footer"><span>deeplearningbook.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://cs231n.github.io/optimization-2/" target="_blank" rel="noopener">
+      <div class="res-type"><span>讲义 · Stanford</span><span>免费</span></div>
+      <div class="res-title">CS231n · <em>Backprop</em><br>Lecture Notes</div>
+      <div class="res-meta">Andrej Karpathy · Stanford</div>
+      <div class="res-desc">Karpathy 亲自写的反向传播讲义。把 backprop 讲成"局部梯度相乘"这件事,从此再也不会忘。</div>
+      <div class="res-footer"><span>cs231n.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.cs.toronto.edu/~rgrosse/courses/csc321_2018/readings/L06%20Backpropagation.pdf" target="_blank" rel="noopener">
+      <div class="res-type"><span>讲义 · Toronto</span><span>免费</span></div>
+      <div class="res-title">CSC321 · <em>Backprop</em><br>Notes</div>
+      <div class="res-meta">Roger Grosse · University of Toronto</div>
+      <div class="res-desc">Toronto 的神经网络课讲义,以计算图为核心展开,补充 Karpathy 版。</div>
+      <div class="res-footer"><span>cs.toronto.edu</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: cal 4 -->
+<section class="stage s-cal end">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 4 · 进阶方向</div>
+      <h3>优化的<em>全貌</em></h3>
+      <div class="sub">Optimization · The Big Picture</div>
+    </div>
+    <div class="description">
+      <strong>微积分在 ML 里的终极形态是优化。</strong>凸优化、随机梯度、自适应方法、二阶方法 ——
+      这里每一个方向都是 AI 的核心引擎。
+      <div class="concepts">
+        <span class="tag">凸优化</span>
+        <span class="tag">SGD / Adam</span>
+        <span class="tag">二阶方法</span>
+        <span class="tag">变分法</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-8" href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 优化圣经</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Convex</em> Optimization</div>
+      <div class="res-meta">Stephen Boyd, Lieven Vandenberghe · Cambridge</div>
+      <div class="res-desc">ML 每一篇理论论文背后都站着这本书。配套 Stanford EE364A 视频课也在 YouTube 公开。</div>
+      <div class="res-footer"><span>stanford.edu/~boyd</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.youtube.com/playlist?list=PL3940DD956CDF0622" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 配套</span><span>Stanford</span></div>
+      <div class="res-title">EE364A · <em>Lectures</em></div>
+      <div class="res-meta">Stephen Boyd · YouTube 全套</div>
+      <div class="res-desc">Boyd 亲自讲 Convex Optimization 的全部视频。</div>
+      <div class="res-footer"><span>youtube</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://arxiv.org/abs/2108.11577" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 教程</span><span>arXiv · 免费</span></div>
+      <div class="res-title">Optimization for<br><em>Deep Learning</em></div>
+      <div class="res-meta">Nicolas Le Roux et al.</div>
+      <div class="res-desc">现代深度学习的优化方法综述 —— Adam、LAMB、Adafactor 等优化器是怎么来的,为什么有效。</div>
+      <div class="res-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.nowpublishers.com/article/Details/OPT-003" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 免费草稿</span><span>作者主页</span></div>
+      <div class="res-title"><em>Optimization Methods</em> for Large-Scale ML</div>
+      <div class="res-meta">Bottou, Curtis, Nocedal</div>
+      <div class="res-desc">大规模 ML 优化的权威综述。SGD 为什么在非凸世界也能工作 —— 这本书给出了最完整的答案。</div>
+      <div class="res-footer"><span>nowpublishers</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- pull quote -->
+<section class="pull-quote q-cal">
+  <p>几乎每一个<em>学习算法</em>,本质上都在做一件事 —— 定义一个损失函数,然后沿着它的梯度往下走。</p>
+  <div class="attr">— Yann LeCun · Meta AI</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK III: PROBABILITY -->
+<!-- ============================================ -->
+<section class="track-head h-pro" id="track-pro">
+  <div class="back-num">III</div>
+  <div class="tag">Track III · Probability & Statistics</div>
+  <h2>第三条路 · <em>不确定性的代数</em></h2>
+  <div class="intro">
+    <strong>概率是 AI 理解世界的方式。</strong>模型的输出是概率分布,损失函数是负对数似然,
+    扩散模型、VAE、贝叶斯推断 —— 全都基于概率。从直觉,到贝叶斯,到信息论,到图模型。
+  </div>
+</section>
+
+<!-- stage: pro 1 -->
+<section class="stage s-pro">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 1 · 建立直觉</div>
+      <h3>用眼睛<em>看见</em>概率</h3>
+      <div class="sub">Visual First · Seeing Uncertainty</div>
+    </div>
+    <div class="description">
+      <strong>概率是最容易"误以为自己懂了"的学科。</strong>用交互可视化建立直觉,
+      让你真正理解期望、方差、贝叶斯定理到底在说什么。
+      <div class="concepts">
+        <span class="tag">样本空间</span>
+        <span class="tag">条件概率</span>
+        <span class="tag">贝叶斯定理</span>
+        <span class="tag">随机变量</span>
+        <span class="tag">分布</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-7" href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">
+      <div class="res-type"><span>网站 · 交互可视化</span><span>★ 起点</span></div>
+      <div class="res-title"><em>Seeing</em> Theory</div>
+      <div class="res-meta">Brown University · Daniel Kunin</div>
+      <div class="res-desc">最美的概率统计交互教材。拖动滑块,分布立刻变化,用动画展示大数定律、中心极限定理。看一小时等于读半本书。</div>
+      <div class="res-footer"><span>seeing-theory.brown.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-5" href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 基础</span><span>配合练习</span></div>
+      <div class="res-title">Khan Academy<br><em>Statistics</em> & Probability</div>
+      <div class="res-meta">Salman Khan · 免费</div>
+      <div class="res-desc">最系统的入门路线。从计数原理一路讲到假设检验,含完整练习系统。</div>
+      <div class="res-footer"><span>khanacademy.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.3blue1brown.com/topics/probability" target="_blank" rel="noopener">
+      <div class="res-type"><span>视频 · 专题</span><span>3B1B</span></div>
+      <div class="res-title">3Blue1Brown<br><em>Probability</em> videos</div>
+      <div class="res-meta">Grant Sanderson · 贝叶斯、二项、正态</div>
+      <div class="res-desc">3B1B 的贝叶斯定理、二项分布、正态分布几集,是概率直觉最高密度的内容。</div>
+      <div class="res-footer"><span>3blue1brown.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://openintro.org/book/os/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 入门教材</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>OpenIntro</em> Statistics</div>
+      <div class="res-meta">Diez, Çetinkaya-Rundel, Barr · 第 4 版</div>
+      <div class="res-desc">最友好的免费统计学入门。每章配真实数据集,用 R 做练习,不挑数学背景。</div>
+      <div class="res-footer"><span>openintro.org</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: pro 2 -->
+<section class="stage s-pro">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 2 · 系统学习</div>
+      <h3>真正懂<em>概率论</em></h3>
+      <div class="sub">Rigorous Probability Theory</div>
+    </div>
+    <div class="description">
+      <strong>这是整个数学三部曲中最值得投入时间的一阶段。</strong>
+      概率论直觉上容易错,不系统学会在以后任何 ML 任务里都出问题。
+      <div class="concepts">
+        <span class="tag">联合/边际/条件分布</span>
+        <span class="tag">期望 · 方差</span>
+        <span class="tag">大数定律</span>
+        <span class="tag">中心极限定理</span>
+        <span class="tag">马尔可夫链</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-12" href="https://projects.iq.harvard.edu/stat110" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 课程 · 哈佛</span><span>THE GOLD STANDARD</span></div>
+      <div class="res-title">Harvard <em>Stat 110</em> · Introduction to Probability</div>
+      <div class="res-meta">Joe Blitzstein · 34 Lectures · YouTube + edX · 全免费</div>
+      <div class="res-desc">学概率就选这门课。Blitzstein 是顶级老师,讲课充满洞察 —— 他让你看到每个定理背后的"故事"。配套教材免费在 probabilitybook.net。</div>
+      <div class="res-footer"><span>projects.iq.harvard.edu/stat110</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="http://probabilitybook.net/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 配套教材</span><span>免费完整版</span></div>
+      <div class="res-title"><em>Introduction to</em><br>Probability</div>
+      <div class="res-meta">Blitzstein & Hwang · 第 2 版 · CRC Press</div>
+      <div class="res-desc">Stat 110 的官方教材。官网提供完整免费 PDF。每章配大量"故事证明"式的推导。</div>
+      <div class="res-footer"><span>probabilitybook.net</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · MIT</span><span>另一个选择</span></div>
+      <div class="res-title">MIT <em>6.041x</em><br>Introduction to Probability</div>
+      <div class="res-meta">John Tsitsiklis · MIT OCW</div>
+      <div class="res-desc">如果喜欢更工程风格的讲法,MIT Tsitsiklis 这门课是另一个顶级选择。教材是 Bertsekas 经典。</div>
+      <div class="res-footer"><span>ocw.mit.edu</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: pro 3 -->
+<section class="stage s-pro">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 3 · 面向机器学习</div>
+      <h3><em>贝叶斯</em> · 推断 · 信息</h3>
+      <div class="sub">Bayesian Thinking for ML</div>
+    </div>
+    <div class="description">
+      <strong>机器学习的一大半,就是换了名字的贝叶斯推断。</strong>
+      最大似然 = 给定模型拟合数据;贝叶斯 = 给定数据更新对模型的信念。
+      这一阶段把概率接入到 ML 的语言里。
+      <div class="concepts">
+        <span class="tag">最大似然</span>
+        <span class="tag">MAP</span>
+        <span class="tag">贝叶斯推断</span>
+        <span class="tag">信息熵 / KL 散度</span>
+        <span class="tag">指数族</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-6" href="https://probml.github.io/pml-book/book1.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 权威教材</span><span>免费 PDF</span></div>
+      <div class="res-title"><em>Probabilistic ML</em><br>An Introduction</div>
+      <div class="res-meta">Kevin P. Murphy · MIT Press · 2022</div>
+      <div class="res-desc">从概率视角重写整个机器学习。比经典的 Bishop 新很多,覆盖现代 ML 全貌。</div>
+      <div class="res-footer"><span>probml.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="http://www.inference.org.uk/itila/book.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 信息论</span><span>免费</span></div>
+      <div class="res-title">Information Theory,<br><em>Inference</em>, and Learning</div>
+      <div class="res-meta">David MacKay · Cambridge</div>
+      <div class="res-desc">读完你会知道为什么交叉熵是默认的损失函数、为什么最大似然等价于最小 KL。每一章都是神来之笔。</div>
+      <div class="res-footer"><span>inference.org.uk</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://xcelab.net/rm/statistical-rethinking/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 + 课 · 贝叶斯</span><span>配套视频</span></div>
+      <div class="res-title">Statistical<br><em>Rethinking</em></div>
+      <div class="res-meta">Richard McElreath · 第 2 版</div>
+      <div class="res-desc">全世界评价最好的贝叶斯入门。作者 YouTube 上有完整视频课。从因果思维开始讲概率。</div>
+      <div class="res-footer"><span>xcelab.net</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.coursera.org/specializations/mathematics-for-machine-learning-and-data-science" target="_blank" rel="noopener">
+      <div class="res-type"><span>课程 · DLAI</span><span>入门友好</span></div>
+      <div class="res-title">Math for ML:<br>Probability & <em>Statistics</em></div>
+      <div class="res-meta">DeepLearning.AI · Luis Serrano</div>
+      <div class="res-desc">Andrew Ng 团队出品的专项课,专门面向 ML 学习者,讲 MLE、MAP、置信区间。</div>
+      <div class="res-footer"><span>coursera.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://link.springer.com/book/10.1007/978-3-031-53282-5" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 新教材</span><span>Springer · 2024</span></div>
+      <div class="res-title">Probability & Statistics<br>for <em>ML</em></div>
+      <div class="res-meta">Charu C. Aggarwal · 2024</div>
+      <div class="res-desc">把概率、统计直接按 ML 视角重组。200+ 实例,专为 ML 学习者写。</div>
+      <div class="res-footer"><span>springer</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- stage: pro 4 -->
+<section class="stage s-pro end">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Stage 4 · 进阶方向</div>
+      <h3><em>图模型</em> · 采样 · 因果</h3>
+      <div class="sub">Graphical Models · MCMC · Causality</div>
+    </div>
+    <div class="description">
+      <strong>现代 AI 的概率前沿。</strong>贝叶斯网络、MCMC、变分推断、因果推断 ——
+      扩散模型、大模型微调、因果 AI 都依赖这一层。
+      <div class="concepts">
+        <span class="tag">概率图模型</span>
+        <span class="tag">MCMC</span>
+        <span class="tag">变分推断</span>
+        <span class="tag">因果推断</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-6" href="https://probml.github.io/pml-book/book2.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 高阶主题</span><span>免费</span></div>
+      <div class="res-title">Probabilistic ML<br><em>Advanced Topics</em></div>
+      <div class="res-meta">Kevin P. Murphy · Vol. 2 · 2023</div>
+      <div class="res-desc">第二卷覆盖深度生成模型、GNN、强化学习、因果推断 —— 几乎所有当下的 AI 前沿。</div>
+      <div class="res-footer"><span>probml.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://mitpress.mit.edu/9780262013192/probabilistic-graphical-models/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 经典</span><span>MIT Press</span></div>
+      <div class="res-title"><em>Probabilistic Graphical</em><br>Models</div>
+      <div class="res-meta">Koller, Friedman · 2009</div>
+      <div class="res-desc">概率图模型的百科全书。Coursera 上有 Koller 亲自讲的配套课。</div>
+      <div class="res-footer"><span>mitpress.mit.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://www.stat.columbia.edu/~gelman/book/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 贝叶斯圣经</span><span>免费第 3 版</span></div>
+      <div class="res-title">Bayesian Data <em>Analysis</em></div>
+      <div class="res-meta">Gelman et al. · 第 3 版</div>
+      <div class="res-desc">Gelman 的 BDA3,贝叶斯建模的权威工具书。</div>
+      <div class="res-footer"><span>stat.columbia.edu/~gelman</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="http://bayes.cs.ucla.edu/BOOK-2K/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 因果</span><span>Pearl</span></div>
+      <div class="res-title"><em>Causality</em></div>
+      <div class="res-meta">Judea Pearl · 第 2 版</div>
+      <div class="res-desc">因果推断的奠基著作。Pearl 是 2011 年图灵奖得主,本书重塑了因果在 AI 里的意义。</div>
+      <div class="res-footer"><span>bayes.cs.ucla.edu</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 统计学习</span><span>免费</span></div>
+      <div class="res-title"><em>Elements of</em><br>Statistical Learning</div>
+      <div class="res-meta">Hastie, Tibshirani, Friedman</div>
+      <div class="res-desc">从"能调参"走到"懂原理"的必经之路。数学门槛不低,但每章都改变看问题的方式。</div>
+      <div class="res-footer"><span>hastie.su.domains</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- pull quote -->
+<section class="pull-quote q-pro">
+  <p>机器学习,本质上是一种<em>认识论</em> —— 它告诉我们,在有限的数据里,应该如何形成<em>合理的信念</em>。</p>
+  <div class="attr">— David MacKay · Cambridge</div>
+</section>
+
+<!-- ============================================ -->
+<!-- TRACK MIX: 融合 → AI 前沿 -->
+<!-- ============================================ -->
+<section class="track-head h-mix" id="track-mix">
+  <div class="back-num">∞</div>
+  <div class="tag">Final Chapter · Convergence</div>
+  <h2>三条路<em>汇合</em>在一起</h2>
+  <div class="intro">
+    <strong>现代 AI 是三种数学的合奏。</strong>Transformer = 线代(注意力矩阵) + 微积分(反向传播) + 概率(softmax 输出)。
+    下面这些书把三条路重新编织起来,直接面对 AI 的当下与前沿。
+  </div>
+</section>
+
+<section class="stage s-mix end">
+  <div class="stage-head">
+    <div>
+      <div class="chapter">Convergence · 三流合一</div>
+      <h3>从<em>数学</em>到 <em>AI</em></h3>
+      <div class="sub">Integrated · Research-Ready</div>
+    </div>
+    <div class="description">
+      <strong>不要急着读完每一本。</strong>到了这个阶段,选方向比读完书重要。
+      下面是 2024-2026 年最新的几本综合性资源 + 几条前沿路径的入口。
+      <div class="concepts">
+        <span class="tag">Transformer 数学</span>
+        <span class="tag">Diffusion Models</span>
+        <span class="tag">Geometric DL</span>
+        <span class="tag">RLHF</span>
+        <span class="tag">Scaling Laws</span>
+      </div>
+    </div>
+  </div>
+  <div class="resources">
+    <a class="resource span-12" href="https://mml-book.github.io/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 三合一教材</span><span>THE ONE BOOK TO START</span></div>
+      <div class="res-title"><em>Mathematics for</em> Machine Learning</div>
+      <div class="res-meta">Deisenroth, Faisal, Ong · Cambridge · 2020 · 免费 PDF</div>
+      <div class="res-desc">把 ML 需要的所有数学 —— 线代、微积分、概率、优化 —— 整合进一本书。前半讲数学,后半用数学拆 ML 算法。如果不知道从哪本书开始,就是它。</div>
+      <div class="res-footer"><span>mml-book.github.io</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 深度学习圣经</span><span>免费在线</span></div>
+      <div class="res-title"><em>Deep Learning</em></div>
+      <div class="res-meta">Goodfellow, Bengio, Courville · MIT Press</div>
+      <div class="res-desc">Part I 是深度学习所需数学的全景。Part II 覆盖 CNN、RNN、自编码器、生成模型。虽然新模型层出不穷,但基础理论在这里。</div>
+      <div class="res-footer"><span>deeplearningbook.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://d2l.ai/" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 书 · 实战教材</span><span>免费 · 含代码</span></div>
+      <div class="res-title"><em>Dive into</em> Deep Learning</div>
+      <div class="res-meta">Zhang, Lipton, Li, Smola</div>
+      <div class="res-desc">李沐团队,每章三套代码 (PyTorch / MXNet / TF)。附录有一整章"深度学习需要的数学",是三条主线的完美总结。</div>
+      <div class="res-footer"><span>d2l.ai</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://arxiv.org/abs/2407.18384" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 前沿理论</span><span>arXiv · 2026</span></div>
+      <div class="res-title">Mathematical <em>Theory</em><br>of Deep Learning</div>
+      <div class="res-meta">Petersen, Zech · v4 · 2026.01</div>
+      <div class="res-desc">用近似、优化、统计学习三大支柱构建深度学习的完整数学框架。最新版本 2026 年 1 月更新。</div>
+      <div class="res-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>★ 视频 · 动手实现</span><span>KARPATHY</span></div>
+      <div class="res-title">Neural Networks<br><em>Zero to Hero</em></div>
+      <div class="res-meta">Andrej Karpathy · 从零手搓 GPT</div>
+      <div class="res-desc">OpenAI 前研究员亲自带你从 0 行代码写出一个 GPT。看完之后,三条数学主线会在脑中合为一体。</div>
+      <div class="res-footer"><span>karpathy.ai</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-4" href="https://geometricdeeplearning.com/" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 + 课 · 新范式</span><span>免费</span></div>
+      <div class="res-title"><em>Geometric</em><br>Deep Learning</div>
+      <div class="res-meta">Bronstein, Bruna, Cohen, Veličković</div>
+      <div class="res-desc">用对称性和几何重新组织 DL —— CNN、GNN、Transformer 是同一个框架的特例。</div>
+      <div class="res-footer"><span>geometricdeeplearning.com</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">
+      <div class="res-type"><span>书 · 强化学习圣经</span><span>免费</span></div>
+      <div class="res-title"><em>Reinforcement Learning</em><br>An Introduction</div>
+      <div class="res-meta">Sutton & Barto · 第 2 版</div>
+      <div class="res-desc">从 MDP 一路讲到策略梯度、actor-critic。想懂 ChatGPT 的 RLHF,绕不开这本书。</div>
+      <div class="res-footer"><span>incompleteideas.net</span><span class="arr">→</span></div>
+    </a>
+    <a class="resource span-6" href="https://arxiv.org/" target="_blank" rel="noopener">
+      <div class="res-type"><span>资源 · 研究工具</span><span>每日更新</span></div>
+      <div class="res-title"><em>arXiv</em> cs.LG / cs.CL / stat.ML</div>
+      <div class="res-meta">arxiv.org · Papers with Code · Hugging Face</div>
+      <div class="res-desc">学到这里,读论文就是日常。推荐配合 Lil'Log、The Gradient、Sebastian Raschka 的 newsletter 作为精选入口。</div>
+      <div class="res-footer"><span>arxiv.org</span><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- TIMELINE -->
+<!-- ============================================ -->
+<section class="timeline-wrap" id="timeline">
+  <div class="label">§ 终 · A Parallel Schedule</div>
+  <h3>三线<em>并行</em>的学习时间线</h3>
+
+  <div class="tri-timeline r-lin">
+    <div class="row-label">Linear Algebra</div>
+    <div class="tri-steps">
+      <div class="tri-step"><div class="tag">Stage 1</div><h5>建立直觉</h5><div class="t">1 – 2 mo · 3B1B + Khan</div></div>
+      <div class="tri-step"><div class="tag">Stage 2</div><h5>系统基础</h5><div class="t">3 – 4 mo · MIT 18.06</div></div>
+      <div class="tri-step"><div class="tag">Stage 3</div><h5>面向 ML</h5><div class="t">2 – 3 mo · MIT 18.065</div></div>
+      <div class="tri-step"><div class="tag">Stage 4</div><h5>矩阵微积分</h5><div class="t">1 – 2 mo · MIT 18.S096</div></div>
+    </div>
+  </div>
+
+  <div class="tri-timeline r-cal">
+    <div class="row-label">Calculus</div>
+    <div class="tri-steps">
+      <div class="tri-step"><div class="tag">Stage 1</div><h5>建立直觉</h5><div class="t">1 – 2 mo · 3B1B + OpenStax</div></div>
+      <div class="tri-step"><div class="tag">Stage 2</div><h5>单 → 多变量</h5><div class="t">3 – 4 mo · MIT 18.01+18.02</div></div>
+      <div class="tri-step"><div class="tag">Stage 3</div><h5>梯度 · 反传</h5><div class="t">1 – 2 mo · Coursera + CS231n</div></div>
+      <div class="tri-step"><div class="tag">Stage 4</div><h5>优化进阶</h5><div class="t">2 – 3 mo · Boyd Convex Opt</div></div>
+    </div>
+  </div>
+
+  <div class="tri-timeline r-pro">
+    <div class="row-label">Probability</div>
+    <div class="tri-steps">
+      <div class="tri-step"><div class="tag">Stage 1</div><h5>建立直觉</h5><div class="t">1 mo · Seeing Theory + Khan</div></div>
+      <div class="tri-step"><div class="tag">Stage 2</div><h5>系统概率论</h5><div class="t">3 – 4 mo · Harvard Stat 110</div></div>
+      <div class="tri-step"><div class="tag">Stage 3</div><h5>贝叶斯 · 信息</h5><div class="t">2 – 3 mo · Murphy PML + MacKay</div></div>
+      <div class="tri-step"><div class="tag">Stage 4</div><h5>图模型 · 因果</h5><div class="t">2 – 4 mo · 选方向深入</div></div>
+    </div>
+  </div>
+
+  <div class="tri-timeline r-mix tri-mix">
+    <div class="row-label">Convergence</div>
+    <div class="tri-steps">
+      <div class="tri-step"><div class="tag">Integrated</div><h5>三流合一 · 手搓 GPT · 读论文 · 选方向</h5><div class="t">持续 · 从第 3 阶段开始就可以平行启动</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOPHON -->
+<footer class="colophon">
+  <div>
+    <div class="tagline">三种<em>数学</em>,一个<em>世界</em> ——<br>这份清单,是你通往 AI 前线的地图。</div>
+  </div>
+  <div class="col-lin">
+    <h5>Linear Algebra</h5>
+    <p>让机器学会表示。embedding、attention、SVD 的基础。</p>
+  </div>
+  <div class="col-cal">
+    <h5>Calculus</h5>
+    <p>让机器学会优化。gradient、backprop、Adam 的基础。</p>
+  </div>
+  <div class="col-pro">
+    <h5>Probability</h5>
+    <p>让机器学会推断。softmax、likelihood、diffusion 的基础。</p>
+  </div>
+</footer>
+
+<footer class="final-rule">
+  矩阵 · 变化 · 不确定性 · 融为一体 · — · End of Reading List —
+</footer>
+
+</div>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

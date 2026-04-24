@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math → AI · 从数学到人工智能的阅读地图</title>
+<meta name="description" content="A curated bibliography — 一份从线性代数到 AI 研究的五卷阅读路径图。">
+<meta property="og:title" content="Math → AI · 五卷阅读路径">
+<meta property="og:description" content="从入门到研究生前沿,覆盖线性代数、微积分、概率统计、微分几何、李群、PDE 的 AI 数学地图。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --ink-2: #2a2722;
+    --paper: #f3ede2;
+    --paper-2: #ebe3d4;
+    --paper-3: #e0d5c0;
+
+    --c-vol1: #b8391a;  /* rust */
+    --c-vol2: #c89a3a;  /* gold */
+    --c-vol3: #2c5f5d;  /* teal */
+    --c-vol4: #5e3a5c;  /* plum */
+    --c-vol5: #546b5a;  /* sage */
+
+    --muted: #6b6359;
+    --rule: #2a2722;
+    --rule-soft: rgba(42,39,34,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(184,57,26,0.05), transparent 50%),
+      radial-gradient(ellipse at 85% 30%, rgba(44,95,93,0.05), transparent 50%),
+      radial-gradient(ellipse at 15% 70%, rgba(200,154,58,0.05), transparent 50%),
+      radial-gradient(ellipse at 85% 100%, rgba(84,107,90,0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.05, 0 0 0 0 0.05, 0 0 0 0 0.05, 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap { position: relative; z-index: 2; }
+
+  /* ============ MASTHEAD ============ */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  header.masthead a {
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  header.masthead a:hover { color: var(--ink); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 120px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+  }
+
+  .hero .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .hero .kicker .sw { display: inline-flex; gap: 6px; }
+  .hero .kicker .sw span { width: 8px; height: 8px; border-radius: 50%; }
+  .hero .kicker .sw .s1 { background: var(--c-vol1); }
+  .hero .kicker .sw .s2 { background: var(--c-vol2); }
+  .hero .kicker .sw .s3 { background: var(--c-vol3); }
+  .hero .kicker .sw .s4 { background: var(--c-vol4); }
+  .hero .kicker .sw .s5 { background: var(--c-vol5); }
+
+  .hero h1 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 11vw, 180px);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--c-vol1);
+  }
+
+  .hero .subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(20px, 2.5vw, 30px);
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    margin-bottom: 56px;
+  }
+
+  .hero .lede {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .hero .lede em { font-style: italic; color: var(--c-vol1); }
+  .hero .lede strong { color: var(--ink); font-weight: 500; }
+
+  .hero .stats {
+    margin-top: 64px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero .stats > div {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .hero .stats .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .hero .stats .label { color: var(--muted); }
+
+  /* ============ VOLUMES SECTION ============ */
+  .volumes-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .section-heading {
+    text-align: center;
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: -0.025em;
+    margin-bottom: 72px;
+    line-height: 1.05;
+  }
+  .section-heading em { font-style: italic; }
+
+  .volumes {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .volume {
+    display: grid;
+    grid-template-columns: 180px 1fr 200px;
+    gap: 40px;
+    padding: 36px 40px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+  }
+  .volume::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    transition: width 0.3s ease;
+  }
+  .volume:hover {
+    transform: translate(-3px, -3px);
+    background: var(--paper-3);
+  }
+  .volume:hover::before { width: 10px; }
+  .volume.v1::before { background: var(--c-vol1); }
+  .volume.v2::before { background: var(--c-vol2); }
+  .volume.v3::before { background: var(--c-vol3); }
+  .volume.v4::before { background: var(--c-vol4); }
+  .volume.v5::before { background: var(--c-vol5); }
+  .volume.v1:hover { box-shadow: 8px 8px 0 var(--c-vol1); }
+  .volume.v2:hover { box-shadow: 8px 8px 0 var(--c-vol2); }
+  .volume.v3:hover { box-shadow: 8px 8px 0 var(--c-vol3); }
+  .volume.v4:hover { box-shadow: 8px 8px 0 var(--c-vol4); }
+  .volume.v5:hover { box-shadow: 8px 8px 0 var(--c-vol5); }
+
+  .volume .number {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 120px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .volume.v1 .number { color: var(--c-vol1); }
+  .volume.v2 .number { color: var(--c-vol2); }
+  .volume.v3 .number { color: var(--c-vol3); }
+  .volume.v4 .number { color: var(--c-vol4); }
+  .volume.v5 .number { color: var(--c-vol5); }
+
+  .volume .content .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .volume .content h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .volume .content h3 em { font-style: italic; }
+  .volume.v1 .content h3 em { color: var(--c-vol1); }
+  .volume.v2 .content h3 em { color: var(--c-vol2); }
+  .volume.v3 .content h3 em { color: var(--c-vol3); }
+  .volume.v4 .content h3 em { color: var(--c-vol4); }
+  .volume.v5 .content h3 em { color: var(--c-vol5); }
+
+  .volume .content .en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .volume .content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+  .volume .content p em { font-style: italic; color: var(--muted); }
+
+  .volume .meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .volume .meta .num-books {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .volume .meta .books-label { color: var(--muted); display: block; margin-bottom: 16px; }
+  .volume .meta .level {
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    display: inline-block;
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .volume.v1 .meta .level { color: var(--c-vol1); border-color: var(--c-vol1); }
+  .volume.v2 .meta .level { color: var(--c-vol2); border-color: var(--c-vol2); }
+  .volume.v3 .meta .level { color: var(--c-vol3); border-color: var(--c-vol3); }
+  .volume.v4 .meta .level { color: var(--c-vol4); border-color: var(--c-vol4); }
+  .volume.v5 .meta .level { color: var(--c-vol5); border-color: var(--c-vol5); }
+  .volume .meta .arrow {
+    font-size: 22px;
+    color: var(--ink);
+    display: block;
+    margin-top: 16px;
+  }
+  .volume.v1 .meta .arrow { color: var(--c-vol1); }
+  .volume.v2 .meta .arrow { color: var(--c-vol2); }
+  .volume.v3 .meta .arrow { color: var(--c-vol3); }
+  .volume.v4 .meta .arrow { color: var(--c-vol4); }
+  .volume.v5 .meta .arrow { color: var(--c-vol5); }
+
+  /* ============ HOW TO USE ============ */
+  .howto {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .howto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+  .howto-card {
+    padding: 32px 28px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+  .howto-card .icon {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 1;
+    opacity: 0.2;
+    position: absolute;
+    top: 20px;
+    right: 24px;
+  }
+  .howto-card h4 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+  }
+  .howto-card h4 em { font-style: italic; color: var(--c-vol1); }
+  .howto-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .howto-card ol {
+    margin-top: 14px;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .howto-card ol li { padding: 3px 0; }
+  .howto-card ol li em {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ REPO INFO ============ */
+  .repo-info {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  .repo-info .left h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-weight: 300;
+    font-size: 42px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .repo-info .left h2 em { font-style: italic; color: var(--c-vol1); }
+  .repo-info .left p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .repo-info .right {
+    background: var(--paper-2);
+    padding: 32px;
+    border: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .repo-info .right .label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .repo-info .right pre {
+    background: var(--paper-3);
+    padding: 14px 16px;
+    font-size: 12px;
+    overflow-x: auto;
+    margin: 14px 0;
+    border-left: 3px solid var(--c-vol1);
+    color: var(--ink);
+  }
+  .repo-info .right a {
+    color: var(--c-vol1);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .repo-info .right code {
+    background: var(--paper-3);
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer.final {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 70px 40px 40px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+  footer.final .last {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(24px, 3.2vw, 40px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  footer.final .last em { color: var(--c-vol1); }
+  footer.final .attribution {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  footer.final .attribution a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  footer.final .attribution a:hover { color: var(--ink); border-bottom-color: var(--c-vol1); }
+
+  footer.end {
+    text-align: center;
+    padding: 26px 40px 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { padding: 60px 24px 50px; }
+    .hero .stats { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 20px 0; }
+    .hero .stats .num { font-size: 36px; }
+    .volumes-section { padding: 60px 24px; }
+    .volume { grid-template-columns: 1fr; gap: 16px; padding: 28px 24px; text-align: left; }
+    .volume .number { font-size: 80px; }
+    .volume .meta { text-align: left; }
+    .howto { padding: 60px 24px; }
+    .howto-grid { grid-template-columns: 1fr; gap: 14px; }
+    .repo-info { grid-template-columns: 1fr; padding: 50px 24px; gap: 30px; }
+    header.masthead { padding: 14px 24px; font-size: 10px; gap: 12px; flex-wrap: wrap; }
+    footer.final { padding: 50px 24px 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div>Math → AI · Reading Roadmap</div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <a href="#volumes">五卷目录</a>
+    <a href="#howto">如何阅读</a>
+    <a id="gh-link" href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kicker">
+    <span class="sw"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></span>
+    A Curated Reading Roadmap
+  </div>
+  <h1>
+    数学 <em>→</em> AI<br>
+    的阅读地图
+  </h1>
+  <div class="subtitle">从线性代数的第一步 · 到 AI 研究的最前线</div>
+
+  <p class="lede">
+    这是一份精心编排的 <strong>五卷式阅读路径</strong> —— 覆盖
+    <em>线性代数</em>、<em>微积分</em>、<em>概率统计</em>、
+    <em>微分几何</em>、<em>李群与表示论</em>、<em>偏微分方程</em>、
+    <em>流形优化</em>、<em>随机分析</em>。
+    不求全而求精,每一本书都被放在明确的位置上。
+  </p>
+
+  <div class="stats">
+    <div><span class="num">5</span><span class="label">Volumes</span></div>
+    <div><span class="num">150+</span><span class="label">精选书籍</span></div>
+    <div><span class="num">8</span><span class="label">数学主线</span></div>
+    <div><span class="num">4</span><span class="label">难度层级</span></div>
+    <div><span class="num">∞</span><span class="label">阅读深度</span></div>
+  </div>
+</section>
+
+<!-- VOLUMES -->
+<section class="volumes-section" id="volumes">
+  <div class="section-label">§ Bibliography · 五卷目录</div>
+  <h2 class="section-heading">按<em>难度</em>与<em>专业方向</em>递进的五卷</h2>
+
+  <div class="volumes">
+
+    <a class="volume v1" href="volumes/vol-1-linear-algebra.html">
+      <div class="number">I</div>
+      <div class="content">
+        <div class="tag">Volume I · Entry Point</div>
+        <h3><em>线性代数</em> → AI</h3>
+        <div class="en">Linear Algebra · The First Language of AI</div>
+        <p>最初的起点。以线性代数为主线的五阶段路径图:直觉 → 基础 → 面向 ML → 深度学习数学 → 前沿。<em>适合刚开始学 AI 数学的人。</em></p>
+      </div>
+      <div class="meta">
+        <span class="num-books">14</span>
+        <span class="books-label">Resources</span>
+        <span class="level">Entry</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="volume v2" href="volumes/vol-2-three-tracks.html">
+      <div class="number">II</div>
+      <div class="content">
+        <div class="tag">Volume II · Expanded</div>
+        <h3><em>三条主线</em>并行:<br>线代 · 微积分 · 概率</h3>
+        <div class="en">Three Tracks · Parallel Learning Paths</div>
+        <p>把数学三大支柱 —— <em>线代让机器学会表示、微积分让机器学会优化、概率让机器学会推断</em> —— 各自展开成四阶段学习路径,最后汇入一个融合章节。</p>
+      </div>
+      <div class="meta">
+        <span class="num-books">30+</span>
+        <span class="books-label">Resources</span>
+        <span class="level">Beginner+</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="volume v3" href="volumes/vol-3-bibliography.html">
+      <div class="number">III</div>
+      <div class="content">
+        <div class="tag">Volume III · Books Only</div>
+        <h3><em>纯书单</em> · 按层级分类</h3>
+        <div class="en">The Pure Bibliography · 4-Tier System</div>
+        <p>去掉所有视频课程,只留书。每本书放在 <em>入门 · 进阶 · 权威 · 参考</em> 四个层级中的明确位置,附三条不同目的的阅读路径(6-24 月)。</p>
+      </div>
+      <div class="meta">
+        <span class="num-books">48</span>
+        <span class="books-label">Books</span>
+        <span class="level">Foundation</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="volume v4" href="volumes/vol-4-graduate.html">
+      <div class="number">IV</div>
+      <div class="content">
+        <div class="tag">Volume IV · Graduate</div>
+        <h3><em>研究生级</em>书单</h3>
+        <div class="en">The Graduate Edition · Advanced Only</div>
+        <p>面向已经掌握本科数学的读者。<em>Bhatia 矩阵分析、Vershynin 高维概率、Boyd 凸优化、Villani 最优传输、Wainwright 高维统计</em> —— 全部研究生或以上级别,是 AI 论文里真正在读的书。</p>
+      </div>
+      <div class="meta">
+        <span class="num-books">43</span>
+        <span class="books-label">Advanced Books</span>
+        <span class="level">Graduate</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="volume v5" href="volumes/vol-5-advanced-calculus.html">
+      <div class="number">V</div>
+      <div class="content">
+        <div class="tag">Volume V · The Missing Volume</div>
+        <h3><em>微积分</em>的高阶形态</h3>
+        <div class="en">Advanced Forms of Calculus · Frontier Math for AI</div>
+        <p>补齐被拆散的高阶微积分 —— <em>微分几何、李群与表示论、PDE 与变分法、流形优化、随机分析</em>。这些是几何深度学习、扩散模型、PINN、Neural ODE、等变神经网络的数学基础。</p>
+      </div>
+      <div class="meta">
+        <span class="num-books">40</span>
+        <span class="books-label">Frontier Books</span>
+        <span class="level">Frontier</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto" id="howto">
+  <div class="section-label">§ Usage · 如何使用这份地图</div>
+  <h2 class="section-heading">按<em>你现在的位置</em>选卷开始</h2>
+
+  <div class="howto-grid">
+    <div class="howto-card">
+      <div class="icon">i.</div>
+      <h4>如果你是<em>初学者</em></h4>
+      <p>数学基础一般,刚开始接触 AI —— 建议:</p>
+      <ol>
+        <li>Volume I<em>最小成本入门</em></li>
+        <li>Volume II<em>展开三条主线</em></li>
+        <li>Volume III Tier 1-2<em>系统打基础</em></li>
+      </ol>
+    </div>
+    <div class="howto-card">
+      <div class="icon">ii.</div>
+      <h4>如果你是<em>工程师</em></h4>
+      <p>本科数学忘得差不多,想快速做 ML 项目 —— 建议:</p>
+      <ol>
+        <li>Volume III · Path A 最短路径<em>6–9 月入门</em></li>
+        <li>需要哪块翻哪卷<em>按需深入</em></li>
+        <li>读论文时回翻对应章节<em>工具书式</em></li>
+      </ol>
+    </div>
+    <div class="howto-card">
+      <div class="icon">iii.</div>
+      <h4>如果你做<em>研究</em></h4>
+      <p>本科扎实,准备做 AI 理论 —— 建议:</p>
+      <ol>
+        <li>Volume IV<em>研究生级基础</em></li>
+        <li>Volume V 的某一方向<em>深入专攻</em></li>
+        <li>配合 arXiv 论文阅读<em>永续</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- REPO INFO -->
+<section class="repo-info">
+  <div class="left">
+    <h2>关于这个<em>仓库</em></h2>
+    <p>这份阅读地图以 HTML 网页的形式公开在 GitHub 上,方便任何人阅读、引用、分享。所有的书单都可以点击跳转到官方资源、免费 PDF,或出版社页面。</p>
+    <p>如果发现错误、或者想推荐新的重要书目,欢迎提 Issue 或 Pull Request。</p>
+    <p>全部内容基于 MIT 许可证自由使用,但请注明来源。</p>
+  </div>
+  <div class="right">
+    <div class="label">§ Quick Start</div>
+    <div>本地查看:</div>
+    <pre>git clone &lt;repo-url&gt;
+cd math-to-ai-reading-roadmap
+open index.html   # macOS
+# or: xdg-open index.html  (Linux)
+# or: start index.html    (Windows)</pre>
+    <div>启用 GitHub Pages:</div>
+    <pre>Settings → Pages
+  → Branch: main
+  → Folder: / (root)
+  → Save</pre>
+    <div>几分钟后可通过:</div>
+    <pre>https://&lt;user&gt;.github.io/&lt;repo&gt;</pre>
+    <div>直接访问。</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<footer class="final">
+  <div class="last">
+    一份<em>阅读地图</em>不会替你走路 ——<br>
+    但它可以让你知道,<em>下一步该往哪里走</em>。
+  </div>
+  <div class="attribution">
+    Curated Reading Roadmap · Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Open Source under MIT License
+  </div>
+</footer>
+
+<footer class="end">
+  Vol. I — Vol. V · — · Math → AI · Reading Roadmap —
+</footer>
+
+</div>
+
+<script>
+  // Try to detect GitHub repo URL from page location so the Github link is correct on deploy
+  (function() {
+    const link = document.getElementById('gh-link');
+    if (!link) return;
+    const host = window.location.hostname;
+    if (host.endsWith('github.io')) {
+      const user = host.split('.')[0];
+      const path = window.location.pathname.split('/').filter(Boolean);
+      const repo = path[0];
+      if (user && repo) {
+        link.href = 'https://github.com/' + user + '/' + repo;
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
