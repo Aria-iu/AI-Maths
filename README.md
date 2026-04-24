@@ -9,11 +9,10 @@
 
 ---
 
+
 ## 📖 在线浏览
 
-```
-https://aria-iu.github.io/AI-Maths/
-```
+👉 **[https://aria-iu.github.io/AI-Maths/](https://aria-iu.github.io/AI-Maths/)**
 
 ---
 
