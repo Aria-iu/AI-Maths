@@ -23,6 +23,7 @@
     --c-vol3: #2c5f5d;  /* teal */
     --c-vol4: #5e3a5c;  /* plum */
     --c-vol5: #546b5a;  /* sage */
+    --c-vol6: #4a5d96;  /* indigo */
 
     --muted: #6b6359;
     --rule: #2a2722;
@@ -112,6 +113,7 @@
   .hero .kicker .sw .s3 { background: var(--c-vol3); }
   .hero .kicker .sw .s4 { background: var(--c-vol4); }
   .hero .kicker .sw .s5 { background: var(--c-vol5); }
+  .hero .kicker .sw .s6 { background: var(--c-vol6); }
 
   .hero h1 {
     font-family: 'Fraunces', 'Noto Serif SC', serif;
@@ -243,11 +245,13 @@
   .volume.v3::before { background: var(--c-vol3); }
   .volume.v4::before { background: var(--c-vol4); }
   .volume.v5::before { background: var(--c-vol5); }
+  .volume.v6::before { background: var(--c-vol6); }
   .volume.v1:hover { box-shadow: 8px 8px 0 var(--c-vol1); }
   .volume.v2:hover { box-shadow: 8px 8px 0 var(--c-vol2); }
   .volume.v3:hover { box-shadow: 8px 8px 0 var(--c-vol3); }
   .volume.v4:hover { box-shadow: 8px 8px 0 var(--c-vol4); }
   .volume.v5:hover { box-shadow: 8px 8px 0 var(--c-vol5); }
+  .volume.v6:hover { box-shadow: 8px 8px 0 var(--c-vol6); }
 
   .volume .number {
     font-family: 'Fraunces', serif;
@@ -262,6 +266,7 @@
   .volume.v3 .number { color: var(--c-vol3); }
   .volume.v4 .number { color: var(--c-vol4); }
   .volume.v5 .number { color: var(--c-vol5); }
+  .volume.v6 .number { color: var(--c-vol6); }
 
   .volume .content .tag {
     font-family: 'JetBrains Mono', monospace;
@@ -285,6 +290,7 @@
   .volume.v3 .content h3 em { color: var(--c-vol3); }
   .volume.v4 .content h3 em { color: var(--c-vol4); }
   .volume.v5 .content h3 em { color: var(--c-vol5); }
+  .volume.v6 .content h3 em { color: var(--c-vol6); }
 
   .volume .content .en {
     font-family: 'JetBrains Mono', monospace;
@@ -332,6 +338,7 @@
   .volume.v3 .meta .level { color: var(--c-vol3); border-color: var(--c-vol3); }
   .volume.v4 .meta .level { color: var(--c-vol4); border-color: var(--c-vol4); }
   .volume.v5 .meta .level { color: var(--c-vol5); border-color: var(--c-vol5); }
+  .volume.v6 .meta .level { color: var(--c-vol6); border-color: var(--c-vol6); }
   .volume .meta .arrow {
     font-size: 22px;
     color: var(--ink);
@@ -343,6 +350,7 @@
   .volume.v3 .meta .arrow { color: var(--c-vol3); }
   .volume.v4 .meta .arrow { color: var(--c-vol4); }
   .volume.v5 .meta .arrow { color: var(--c-vol5); }
+  .volume.v6 .meta .arrow { color: var(--c-vol6); }
 
   /* ============ HOW TO USE ============ */
   .howto {
@@ -543,7 +551,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="kicker">
-    <span class="sw"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></span>
+    <span class="sw"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span><span class="s6"></span></span>
     A Curated Reading Roadmap
   </div>
   <h1>
@@ -553,17 +561,17 @@
   <div class="subtitle">从线性代数的第一步 · 到 AI 研究的最前线</div>
 
   <p class="lede">
-    这是一份精心编排的 <strong>五卷式阅读路径</strong> —— 覆盖
+    这是一份精心编排的 <strong>六卷式阅读路径</strong> —— 覆盖
     <em>线性代数</em>、<em>微积分</em>、<em>概率统计</em>、
-    <em>微分几何</em>、<em>李群与表示论</em>、<em>偏微分方程</em>、
-    <em>流形优化</em>、<em>随机分析</em>。
+    <em>统计学</em>、<em>微分几何</em>、<em>李群与表示论</em>、
+    <em>偏微分方程</em>、<em>流形优化</em>、<em>随机分析</em>。
     不求全而求精,每一本书都被放在明确的位置上。
   </p>
 
   <div class="stats">
-    <div><span class="num">5</span><span class="label">Volumes</span></div>
-    <div><span class="num">150+</span><span class="label">精选书籍</span></div>
-    <div><span class="num">8</span><span class="label">数学主线</span></div>
+    <div><span class="num">6</span><span class="label">Volumes</span></div>
+    <div><span class="num">200+</span><span class="label">精选书籍</span></div>
+    <div><span class="num">9</span><span class="label">学科主线</span></div>
     <div><span class="num">4</span><span class="label">难度层级</span></div>
     <div><span class="num">∞</span><span class="label">阅读深度</span></div>
   </div>
@@ -652,6 +660,22 @@
         <span class="num-books">40</span>
         <span class="books-label">Frontier Books</span>
         <span class="level">Frontier</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="volume v6" href="volumes/vol-6-statistics.html">
+      <div class="number">VI</div>
+      <div class="content">
+        <div class="tag">Volume VI · The Soul of Data Science</div>
+        <h3><em>统计学</em>专卷</h3>
+        <div class="en">Statistics · Inference · Causality · Modern</div>
+        <p>把<em>统计学</em>独立成一条主线 —— 从样本反推模型、从关联追问原因。覆盖<em>统计推断、回归与应用、贝叶斯统计、因果推断、高维现代统计、AI × 统计</em>。McElreath、Gelman BDA3、Hernán-Robins、Wainwright 全在其中。</p>
+      </div>
+      <div class="meta">
+        <span class="num-books">46</span>
+        <span class="books-label">Statistical Books</span>
+        <span class="level">All Levels</span>
         <span class="arrow">→</span>
       </div>
     </a>
